@@ -147,52 +147,27 @@ h2 {
 }
 
 .fotos.collage {
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
   padding: 10px 16px 20px;
-}
-
-.fotos.collage-2 {
-  grid-template-columns: 1fr 1fr;
   align-items: start;
 }
 
-.fotos.collage-2 .foto:nth-child(1) {
-  transform: rotate(-5deg);
-  z-index: 1;
-}
-
-.fotos.collage-2 .foto:nth-child(2) {
-  transform: rotate(6deg);
-  margin-top: 22px;
-  margin-left: -10px;
-  z-index: 2;
-}
-
-.fotos.collage-5 {
-  grid-template-columns: 1fr 1fr;
-}
-
-.fotos.collage-5 .foto:nth-child(1) {
+.fotos.collage .foto:nth-child(odd) {
   transform: rotate(-3deg);
 }
 
-.fotos.collage-5 .foto:nth-child(2) {
-  transform: rotate(4deg);
+.fotos.collage .foto:nth-child(even) {
+  transform: rotate(3.5deg);
   margin-top: 10px;
 }
 
-.fotos.collage-5 .foto:nth-child(3) {
+.fotos.collage-3 .foto:nth-child(3),
+.fotos.collage-5 .foto:nth-child(5),
+.fotos.collage-7 .foto:nth-child(7) {
   grid-column: 1 / 3;
   transform: rotate(-1.5deg);
-}
-
-.fotos.collage-5 .foto:nth-child(4) {
-  transform: rotate(3deg);
-}
-
-.fotos.collage-5 .foto:nth-child(5) {
-  transform: rotate(-4deg);
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 .foto {

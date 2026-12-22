@@ -28,12 +28,13 @@ const CONTENIDO = {
       corto: "Mar",
       periodo: "Marzo 2026",
       titulo: "El comienzo",
-      texto: "Empezamos a salir el 2 de marzo. La foto es del 15 de marzo.",
+      texto: "Empezamos a salir el 2 de marzo. Escribe aquí lo que recuerdas de este primer mes.",
       fotos: [
-        {
-          archivo: "fotos/2026-03-15-escaparate.jpg",
-          pie: "15 de marzo"
-        }
+        { archivo: "fotos/2026-03-04-selfie.jpg", pie: "4 de marzo" },
+        { archivo: "fotos/2026-03-10-primer-plano.jpg", pie: "10 de marzo" },
+        { archivo: "fotos/2026-03-13-puente.jpg", pie: "13 de marzo" },
+        { archivo: "fotos/2026-03-15-escaparate.jpg", pie: "15 de marzo, el escaparate" },
+        { archivo: "fotos/2026-03-15-metro.jpg", pie: "15 de marzo, en el metro" }
       ]
     },
     {
@@ -41,8 +42,14 @@ const CONTENIDO = {
       corto: "Abr",
       periodo: "Abril 2026",
       titulo: "Abril",
-      texto: "Escribe aquí lo que hicisteis en abril. Si más adelante tienes fotos de este mes, se pueden añadir.",
-      fotos: []
+      texto: "Escribe aquí lo que hicisteis en abril.",
+      fotos: [
+        { archivo: "fotos/2026-04-05-selfie.jpg", pie: "5 de abril" },
+        { archivo: "fotos/2026-04-17-villaverde.jpg", pie: "17 de abril, Villaverde Alto" },
+        { archivo: "fotos/2026-04-17-selfie.jpg", pie: "17 de abril" },
+        { archivo: "fotos/2026-04-17-cafe.jpg", pie: "17 de abril, en el café" },
+        { archivo: "fotos/2026-04-26-calle.jpg", pie: "26 de abril" }
+      ]
     },
     {
       id: "mayo",
@@ -50,7 +57,12 @@ const CONTENIDO = {
       periodo: "Mayo 2026",
       titulo: "Mayo",
       texto: "Escribe aquí lo que hicisteis en mayo.",
-      fotos: []
+      fotos: [
+        { archivo: "fotos/2026-05-02-starbucks.jpg", pie: "2 de mayo" },
+        { archivo: "fotos/2026-05-30-acueducto.jpg", pie: "30 de mayo, el acueducto" },
+        { archivo: "fotos/2026-05-30-catedral.jpg", pie: "30 de mayo, la catedral" },
+        { archivo: "fotos/2026-05-30-plaza.jpg", pie: "30 de mayo, en la plaza" }
+      ]
     },
     {
       id: "junio",
@@ -58,7 +70,9 @@ const CONTENIDO = {
       periodo: "Junio 2026",
       titulo: "Junio",
       texto: "Escribe aquí lo que hicisteis en junio.",
-      fotos: []
+      fotos: [
+        { archivo: "fotos/2026-06-23-cine.jpg", pie: "23 de junio, en el cine" }
+      ]
     },
     {
       id: "julio",
@@ -73,12 +87,11 @@ const CONTENIDO = {
       corto: "Ago",
       periodo: "Agosto 2026",
       titulo: "Agosto",
-      texto: "Escribe aquí lo que recuerdas de agosto. La foto es del 23 de agosto.",
+      texto: "Escribe aquí lo que recuerdas de agosto.",
       fotos: [
-        {
-          archivo: "fotos/2026-08-23-pasaje.jpg",
-          pie: "23 de agosto"
-        }
+        { archivo: "fotos/2026-08-11-espejo.jpg", pie: "11 de agosto" },
+        { archivo: "fotos/2026-08-23-pasaje.jpg", pie: "23 de agosto" },
+        { archivo: "fotos/2026-08-30-compras.jpg", pie: "30 de agosto" }
       ]
     },
     {
@@ -102,28 +115,15 @@ const CONTENIDO = {
       corto: "Nov",
       periodo: "Noviembre 2026",
       titulo: "Noviembre",
-      texto: "Escribe aquí lo que hicisteis en noviembre. Hay fotos del 19, del 21 y del 22.",
+      texto: "Escribe aquí lo que hicisteis en noviembre.",
       fotos: [
-        {
-          archivo: "fotos/2026-11-19-cena.jpg",
-          pie: "19 de noviembre, la cena"
-        },
-        {
-          archivo: "fotos/2026-11-19-ascensor.jpg",
-          pie: "19 de noviembre, el ascensor"
-        },
-        {
-          archivo: "fotos/2026-11-21-noche.jpg",
-          pie: "21 de noviembre, por la calle"
-        },
-        {
-          archivo: "fotos/2026-11-21-sashimi.jpg",
-          pie: "21 de noviembre, la cena"
-        },
-        {
-          archivo: "fotos/2026-11-22-rockeros.jpg",
-          pie: "22 de noviembre, versión rockeros"
-        }
+        { archivo: "fotos/2026-11-10-flores.jpg", pie: "10 de noviembre" },
+        { archivo: "fotos/2026-11-19-cena.jpg", pie: "19 de noviembre, la cena" },
+        { archivo: "fotos/2026-11-19-ascensor.jpg", pie: "19 de noviembre, el ascensor" },
+        { archivo: "fotos/2026-11-21-noche.jpg", pie: "21 de noviembre, por la calle" },
+        { archivo: "fotos/2026-11-21-sofa.jpg", pie: "21 de noviembre" },
+        { archivo: "fotos/2026-11-21-sashimi.jpg", pie: "21 de noviembre, la cena" },
+        { archivo: "fotos/2026-11-22-rockeros.jpg", pie: "22 de noviembre, versión rockeros" }
       ]
     },
     {
@@ -133,14 +133,8 @@ const CONTENIDO = {
       titulo: "Diciembre, hasta final de año",
       texto: "Escribe aquí lo de diciembre y lo que quieras decirle al cerrar el año. Las fotos son del 17 de diciembre.",
       fotos: [
-        {
-          archivo: "fotos/2026-12-17-casa-risa.jpg",
-          pie: "17 de diciembre, risas en el sofá"
-        },
-        {
-          archivo: "fotos/2026-12-17-casa-selfie.jpg",
-          pie: "17 de diciembre, un selfie de cerca"
-        }
+        { archivo: "fotos/2026-12-17-casa-risa.jpg", pie: "17 de diciembre, risas en el sofá" },
+        { archivo: "fotos/2026-12-17-casa-selfie.jpg", pie: "17 de diciembre, un selfie de cerca" }
       ]
     }
   ]
