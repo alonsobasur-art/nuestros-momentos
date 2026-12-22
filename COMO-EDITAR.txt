@@ -15,14 +15,19 @@ Pasos:
 4. Guarda con Ctrl + S
 5. Abre index.html o recarga la página
 
+La web va de marzo a diciembre, porque empezasteis a salir
+a principios de marzo y se la darás a finales de año.
+
 Qué puedes cambiar:
 - El título de la web
 - El subtítulo
 - El texto de arriba
-- El nombre de cada mes o bloque
-- El título de cada tarjeta
-- El texto de cada tarjeta
+- El título y el texto de cada mes
 - El pie de cada foto
+- El texto del final
+
+Los meses sin fotos también tienen su hueco para escribir.
+Si más adelante quieres añadir fotos a un mes, dímelo.
 
 Qué no debes borrar:
 - Las comillas

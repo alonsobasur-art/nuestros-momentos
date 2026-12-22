@@ -9,19 +9,25 @@
   3. No borres las comas, las llaves { } ni los corchetes [ ].
   4. Guarda el archivo y recarga la página en el navegador.
 
-  Si un texto tiene varias líneas, déjalo entre comillas igual.
+  Si un mes todavía no tiene fotos, deja fotos: [] 
+  y escribe el recuerdo en el texto.
 */
 
 const CONTENIDO = {
-  titulo: "Nuestros momentos",
-  subtitulo: "Un recopilatorio de días juntos",
-  intro: "Aquí irán quedando los momentos que más nos apetece recordar. Cambia este texto cuando quieras.",
+  etiqueta: "Nuestro año",
+  titulo: "De marzo a final de año",
+  subtitulo: "Lo que hemos hecho desde que empezamos a salir",
+  intro: "Empezamos a salir a principios de marzo. Esta web recoge nuestro año juntos, mes a mes, hasta el día en que te la dé, a finales de año.",
+  cierreTitulo: "Hasta aquí, este año",
+  cierreTexto: "Escribe aquí unas palabras para cerrar el año y para el día en que se lo des.",
 
-  tarjetas: [
+  meses: [
     {
+      id: "marzo",
+      corto: "Mar",
       periodo: "Marzo 2026",
-      titulo: "Frente al escaparate",
-      texto: "Escribe aquí lo que recuerdas de este día. Por ejemplo: dónde estabais, qué os hizo gracia o por qué guardasteis esta foto.",
+      titulo: "El comienzo",
+      texto: "Escribe aquí cómo empezó todo. A principios de marzo empezasteis a salir. La foto es del 15 de marzo.",
       fotos: [
         {
           archivo: "fotos/2026-03-15-escaparate.jpg",
@@ -30,9 +36,43 @@ const CONTENIDO = {
       ]
     },
     {
+      id: "abril",
+      corto: "Abr",
+      periodo: "Abril 2026",
+      titulo: "Abril",
+      texto: "Escribe aquí lo que hicisteis en abril. Si más adelante tienes fotos de este mes, se pueden añadir.",
+      fotos: []
+    },
+    {
+      id: "mayo",
+      corto: "May",
+      periodo: "Mayo 2026",
+      titulo: "Mayo",
+      texto: "Escribe aquí lo que hicisteis en mayo.",
+      fotos: []
+    },
+    {
+      id: "junio",
+      corto: "Jun",
+      periodo: "Junio 2026",
+      titulo: "Junio",
+      texto: "Escribe aquí lo que hicisteis en junio.",
+      fotos: []
+    },
+    {
+      id: "julio",
+      corto: "Jul",
+      periodo: "Julio 2026",
+      titulo: "Julio",
+      texto: "Escribe aquí lo que hicisteis en julio.",
+      fotos: []
+    },
+    {
+      id: "agosto",
+      corto: "Ago",
       periodo: "Agosto 2026",
-      titulo: "Bajo el techo de cristal",
-      texto: "Escribe aquí lo que recuerdas de este día. Por ejemplo: el sitio, el paseo o cómo os sentíais.",
+      titulo: "Agosto",
+      texto: "Escribe aquí lo que recuerdas de agosto. La foto es del 23 de agosto.",
       fotos: [
         {
           archivo: "fotos/2026-08-23-pasaje.jpg",
@@ -41,25 +81,36 @@ const CONTENIDO = {
       ]
     },
     {
-      periodo: "19 de noviembre",
-      titulo: "Una noche de cena",
-      texto: "Escribe aquí lo que recuerdas de esta noche. Hay dos fotos: la cena y el ascensor al salir.",
+      id: "septiembre",
+      corto: "Sep",
+      periodo: "Septiembre 2026",
+      titulo: "Septiembre",
+      texto: "Escribe aquí lo que hicisteis en septiembre.",
+      fotos: []
+    },
+    {
+      id: "octubre",
+      corto: "Oct",
+      periodo: "Octubre 2026",
+      titulo: "Octubre",
+      texto: "Escribe aquí lo que hicisteis en octubre.",
+      fotos: []
+    },
+    {
+      id: "noviembre",
+      corto: "Nov",
+      periodo: "Noviembre 2026",
+      titulo: "Noviembre",
+      texto: "Escribe aquí lo que hicisteis en noviembre. Hay fotos del 19, del 21 y del 22.",
       fotos: [
         {
           archivo: "fotos/2026-11-19-cena.jpg",
-          pie: "La cena"
+          pie: "19 de noviembre, la cena"
         },
         {
           archivo: "fotos/2026-11-19-ascensor.jpg",
-          pie: "En el ascensor"
-        }
-      ]
-    },
-    {
-      periodo: "21 y 22 de noviembre",
-      titulo: "Noche fuera, y un poco de rock",
-      texto: "Escribe aquí lo que recuerdas de estos días. Hay tres fotos: la calle de noche, el plato con humo y la foto de rockeros.",
-      fotos: [
+          pie: "19 de noviembre, el ascensor"
+        },
         {
           archivo: "fotos/2026-11-21-noche.jpg",
           pie: "21 de noviembre, por la calle"
@@ -75,17 +126,19 @@ const CONTENIDO = {
       ]
     },
     {
-      periodo: "17 de diciembre",
-      titulo: "En casa",
-      texto: "Escribe aquí lo que recuerdas de este día en casa.",
+      id: "diciembre",
+      corto: "Dic",
+      periodo: "Diciembre 2026",
+      titulo: "Diciembre, hasta final de año",
+      texto: "Escribe aquí lo de diciembre y lo que quieras decirle al cerrar el año. Las fotos son del 17 de diciembre.",
       fotos: [
         {
           archivo: "fotos/2026-12-17-casa-risa.jpg",
-          pie: "Risas en el sofá"
+          pie: "17 de diciembre, risas en el sofá"
         },
         {
           archivo: "fotos/2026-12-17-casa-selfie.jpg",
-          pie: "Un selfie de cerca"
+          pie: "17 de diciembre, un selfie de cerca"
         }
       ]
     }
