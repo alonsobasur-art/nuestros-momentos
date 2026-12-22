@@ -15,7 +15,8 @@ Pasos:
 4. Guarda con Ctrl + S
 5. Abre index.html o recarga la página
 
-La web va del 2 de marzo a diciembre, porque ese día
+La web se llama El primer año de infinitos.
+Va del 2 de marzo a diciembre, porque ese día
 empezasteis a salir y se la darás a finales de año.
 Se mira tarjeta a tarjeta, con los botones Atrás y Siguiente.
 

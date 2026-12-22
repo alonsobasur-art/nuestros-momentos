@@ -1,6 +1,7 @@
 fotos-originales/
 fotos-nuevas/
 _preview/
+_chat/
 *.zip
 .DS_Store
 Thumbs.db
