@@ -146,17 +146,63 @@ h2 {
   grid-template-columns: 1fr;
 }
 
-.fotos.dos,
-.fotos.varias {
+.fotos.collage {
+  gap: 8px;
+  padding: 10px 16px 20px;
+}
+
+.fotos.collage-2 {
   grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+
+.fotos.collage-2 .foto:nth-child(1) {
+  transform: rotate(-5deg);
+  z-index: 1;
+}
+
+.fotos.collage-2 .foto:nth-child(2) {
+  transform: rotate(6deg);
+  margin-top: 22px;
+  margin-left: -10px;
+  z-index: 2;
+}
+
+.fotos.collage-5 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.fotos.collage-5 .foto:nth-child(1) {
+  transform: rotate(-3deg);
+}
+
+.fotos.collage-5 .foto:nth-child(2) {
+  transform: rotate(4deg);
+  margin-top: 10px;
+}
+
+.fotos.collage-5 .foto:nth-child(3) {
+  grid-column: 1 / 3;
+  transform: rotate(-1.5deg);
+}
+
+.fotos.collage-5 .foto:nth-child(4) {
+  transform: rotate(3deg);
+}
+
+.fotos.collage-5 .foto:nth-child(5) {
+  transform: rotate(-4deg);
+  margin-top: 8px;
 }
 
 .foto {
   margin: 0;
-  background: #efe6db;
-  border-radius: 16px;
+  background: #fffaf4;
+  border: 6px solid #fffaf4;
+  border-radius: 10px;
   overflow: hidden;
   cursor: pointer;
+  box-shadow: 0 10px 22px rgba(70, 46, 28, 0.16);
 }
 
 .foto img {
@@ -173,10 +219,36 @@ h2 {
   max-height: 460px;
 }
 
+.fotos.collage .foto {
+  display: flex;
+  flex-direction: column;
+}
+
+.fotos.collage .foto img {
+  min-height: 0;
+  max-height: none;
+  height: 168px;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.fotos.collage-2 .foto img {
+  height: 280px;
+}
+
+.fotos.collage-5 .foto:nth-child(3) img {
+  height: 190px;
+}
+
 .foto figcaption {
   padding: 8px 10px 10px;
   font-size: 0.88rem;
   color: var(--suave);
+}
+
+.fotos.collage .foto figcaption {
+  padding: 6px 4px 2px;
+  font-size: 0.75rem;
 }
 
 .controles {
@@ -270,6 +342,66 @@ h2 {
   margin: 12px 0 0;
 }
 
+.ppt-volar-izquierda { animation: pptVolarIzquierda 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.ppt-volar-derecha { animation: pptVolarDerecha 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.ppt-volar-abajo { animation: pptVolarAbajo 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.ppt-rebote { animation: pptRebote 0.85s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.ppt-zoom { animation: pptZoom 0.65s ease-out both; }
+.ppt-giro { animation: pptGiro 0.8s ease-out both; }
+.ppt-balanceo { animation: pptBalanceo 0.9s ease-out both; }
+.ppt-caer { animation: pptCaer 0.85s cubic-bezier(0.2, 0.8, 0.2, 1.15) both; }
+.ppt-pie { animation: pptPie 0.45s ease 0.25s both; }
+
+@keyframes pptVolarIzquierda {
+  from { transform: translateX(-120vw) rotate(-12deg); opacity: 0; }
+  to { transform: translateX(0) rotate(0); opacity: 1; }
+}
+
+@keyframes pptVolarDerecha {
+  from { transform: translateX(120vw) rotate(12deg); opacity: 0; }
+  to { transform: translateX(0) rotate(0); opacity: 1; }
+}
+
+@keyframes pptVolarAbajo {
+  from { transform: translateY(110vh) scale(0.8); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes pptRebote {
+  0% { transform: scale(0.2); opacity: 0; }
+  55% { transform: scale(1.12); opacity: 1; }
+  75% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pptZoom {
+  from { transform: scale(0.05); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pptGiro {
+  from { transform: rotate(-180deg) scale(0.2); opacity: 0; }
+  to { transform: rotate(0) scale(1); opacity: 1; }
+}
+
+@keyframes pptBalanceo {
+  0% { transform: rotate(-18deg) translateY(-40px); opacity: 0; }
+  40% { transform: rotate(12deg) translateY(0); opacity: 1; }
+  70% { transform: rotate(-6deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes pptCaer {
+  0% { transform: translateY(-90vh) rotate(8deg); opacity: 0; }
+  70% { transform: translateY(18px) rotate(-3deg); opacity: 1; }
+  100% { transform: translateY(0) rotate(0); }
+}
+
+@keyframes pptPie {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
 .visor-cerrar {
   position: absolute;
   top: 16px;
@@ -285,15 +417,19 @@ h2 {
 }
 
 @media (max-width: 720px) {
-  .fotos.dos,
-  .fotos.varias {
-    grid-template-columns: 1fr;
-  }
-
   .foto img,
   .fotos.una .foto img {
     min-height: 180px;
     max-height: none;
+  }
+
+  .fotos.collage-2 .foto img,
+  .fotos.collage-5 .foto img {
+    height: 150px;
+  }
+
+  .fotos.collage-5 .foto:nth-child(3) img {
+    height: 170px;
   }
 
   .tarjeta.portada,

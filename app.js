@@ -8,8 +8,19 @@ const visorPie = document.getElementById("visor-pie");
 const visorCerrar = document.querySelector(".visor-cerrar");
 
 const cartas = [];
+const animacionesFoto = [
+  "ppt-volar-izquierda",
+  "ppt-volar-derecha",
+  "ppt-volar-abajo",
+  "ppt-rebote",
+  "ppt-zoom",
+  "ppt-giro",
+  "ppt-balanceo",
+  "ppt-caer"
+];
 let indice = 0;
 let animando = false;
+let animacionActual = 0;
 
 document.title = CONTENIDO.titulo;
 
@@ -81,7 +92,7 @@ function crearMes(mes) {
   if (mes.fotos.length > 0) {
     const galeria = document.createElement("div");
     const cantidad = mes.fotos.length;
-    galeria.className = "fotos " + (cantidad === 1 ? "una" : cantidad === 2 ? "dos" : "varias");
+    galeria.className = "fotos " + (cantidad === 1 ? "una" : "collage collage-" + cantidad);
 
     mes.fotos.forEach((foto) => {
       const figura = document.createElement("figure");
@@ -155,15 +166,26 @@ function mostrarCarta(nuevoIndice, direccion) {
 }
 
 function abrirVisor(src, pie) {
+  const animacion = animacionesFoto[animacionActual % animacionesFoto.length];
+  animacionActual += 1;
+
+  visorFoto.className = "";
+  visorPie.className = "";
   visorFoto.src = src;
   visorFoto.alt = pie;
   visorPie.textContent = pie;
   visor.hidden = false;
+
+  void visorFoto.offsetWidth;
+  visorFoto.classList.add(animacion);
+  visorPie.classList.add("ppt-pie");
 }
 
 function cerrarVisor() {
   visor.hidden = true;
   visorFoto.src = "";
+  visorFoto.className = "";
+  visorPie.className = "";
 }
 
 visorCerrar.addEventListener("click", cerrarVisor);
