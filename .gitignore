@@ -1,0 +1,5 @@
+fotos-originales/
+_preview/
+*.zip
+.DS_Store
+Thumbs.db

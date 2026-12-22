@@ -1,0 +1,39 @@
+CÓMO CAMBIAR LOS TEXTOS DE LA WEB
+================================
+
+Solo tienes que editar un archivo:
+
+  contenido.js
+
+Está en esta misma carpeta:
+  Escritorio > momentos-pareja
+
+Pasos:
+1. Haz clic derecho en contenido.js
+2. Elige "Abrir con" > Bloc de notas
+3. Cambia los textos que están entre comillas "así"
+4. Guarda con Ctrl + S
+5. Abre index.html o recarga la página
+
+Qué puedes cambiar:
+- El título de la web
+- El subtítulo
+- El texto de arriba
+- El nombre de cada mes o bloque
+- El título de cada tarjeta
+- El texto de cada tarjeta
+- El pie de cada foto
+
+Qué no debes borrar:
+- Las comillas
+- Las comas
+- Las llaves { }
+- Los corchetes [ ]
+
+Si se rompe algo, deshaz con Ctrl + Z o pide que lo arregle.
+
+Para ver la web en este PC:
+- Haz doble clic en index.html
+
+Cuando los textos estén listos, hay que volver a subir la web
+para que el cambio se vea en internet.
