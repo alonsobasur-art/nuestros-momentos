@@ -27,7 +27,7 @@ Qué puedes cambiar:
 - El pie de cada foto
 - El texto del final
 
-Los meses sin fotos también tienen su hueco para escribir.
+Los meses sin fotos no aparecen en la web.
 Si más adelante quieres añadir fotos a un mes, dímelo.
 
 Qué no debes borrar:

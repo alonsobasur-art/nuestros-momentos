@@ -9,8 +9,7 @@
   3. No borres las comas, las llaves { } ni los corchetes [ ].
   4. Guarda el archivo y recarga la página en el navegador.
 
-  Si un mes todavía no tiene fotos, deja fotos: [] 
-  y escribe el recuerdo en el texto.
+  Los meses sin fotos no se muestran.
 */
 
 const CONTENIDO = {
@@ -75,14 +74,6 @@ const CONTENIDO = {
       ]
     },
     {
-      id: "julio",
-      corto: "Jul",
-      periodo: "Julio 2026",
-      titulo: "Julio",
-      texto: "Escribe aquí lo que hicisteis en julio.",
-      fotos: []
-    },
-    {
       id: "agosto",
       corto: "Ago",
       periodo: "Agosto 2026",
@@ -93,22 +84,6 @@ const CONTENIDO = {
         { archivo: "fotos/2026-08-23-pasaje.jpg", pie: "23 de agosto" },
         { archivo: "fotos/2026-08-30-compras.jpg", pie: "30 de agosto" }
       ]
-    },
-    {
-      id: "septiembre",
-      corto: "Sep",
-      periodo: "Septiembre 2026",
-      titulo: "Septiembre",
-      texto: "Escribe aquí lo que hicisteis en septiembre.",
-      fotos: []
-    },
-    {
-      id: "octubre",
-      corto: "Oct",
-      periodo: "Octubre 2026",
-      titulo: "Octubre",
-      texto: "Escribe aquí lo que hicisteis en octubre.",
-      fotos: []
     },
     {
       id: "noviembre",

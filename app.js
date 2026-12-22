@@ -16,7 +16,14 @@ const animacionesFoto = [
   "ppt-zoom",
   "ppt-giro",
   "ppt-balanceo",
-  "ppt-caer"
+  "ppt-caer",
+  "ppt-espiral",
+  "ppt-latido",
+  "ppt-ruleta",
+  "ppt-explosion",
+  "ppt-onda",
+  "ppt-cortina",
+  "ppt-salto"
 ];
 let indice = 0;
 let animando = false;
@@ -25,7 +32,9 @@ let animacionActual = 0;
 document.title = CONTENIDO.titulo;
 
 cartas.push(crearPortada());
-CONTENIDO.meses.forEach((mes) => cartas.push(crearMes(mes)));
+CONTENIDO.meses
+  .filter((mes) => mes.fotos.length > 0)
+  .forEach((mes) => cartas.push(crearMes(mes)));
 cartas.push(crearCierre());
 
 cartas.forEach((carta) => mazo.appendChild(carta));
@@ -175,8 +184,10 @@ function abrirVisor(src, pie) {
   visorFoto.alt = pie;
   visorPie.textContent = pie;
   visor.hidden = false;
+  visor.classList.remove("flash");
 
   void visorFoto.offsetWidth;
+  visor.classList.add("flash");
   visorFoto.classList.add(animacion);
   visorPie.classList.add("ppt-pie");
 }
@@ -186,6 +197,7 @@ function cerrarVisor() {
   visorFoto.src = "";
   visorFoto.className = "";
   visorPie.className = "";
+  visor.classList.remove("flash");
 }
 
 visorCerrar.addEventListener("click", cerrarVisor);
