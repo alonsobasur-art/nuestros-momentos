@@ -15,8 +15,9 @@ Pasos:
 4. Guarda con Ctrl + S
 5. Abre index.html o recarga la página
 
-La web va de marzo a diciembre, porque empezasteis a salir
-a principios de marzo y se la darás a finales de año.
+La web va del 2 de marzo a diciembre, porque ese día
+empezasteis a salir y se la darás a finales de año.
+Se mira tarjeta a tarjeta, con los botones Atrás y Siguiente.
 
 Qué puedes cambiar:
 - El título de la web

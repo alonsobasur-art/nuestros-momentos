@@ -17,7 +17,8 @@ const CONTENIDO = {
   etiqueta: "Nuestro año",
   titulo: "De marzo a final de año",
   subtitulo: "Lo que hemos hecho desde que empezamos a salir",
-  intro: "Empezamos a salir a principios de marzo. Esta web recoge nuestro año juntos, mes a mes, hasta el día en que te la dé, a finales de año.",
+  fechaInicio: "2 de marzo de 2026",
+  intro: "Empezamos a salir el 2 de marzo. Esta web recoge nuestro año juntos, mes a mes, hasta el día en que te la dé, a finales de año.",
   cierreTitulo: "Hasta aquí, este año",
   cierreTexto: "Escribe aquí unas palabras para cerrar el año y para el día en que se lo des.",
 
@@ -27,7 +28,7 @@ const CONTENIDO = {
       corto: "Mar",
       periodo: "Marzo 2026",
       titulo: "El comienzo",
-      texto: "Escribe aquí cómo empezó todo. A principios de marzo empezasteis a salir. La foto es del 15 de marzo.",
+      texto: "Empezamos a salir el 2 de marzo. La foto es del 15 de marzo.",
       fotos: [
         {
           archivo: "fotos/2026-03-15-escaparate.jpg",
