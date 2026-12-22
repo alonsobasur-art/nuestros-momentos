@@ -208,15 +208,17 @@ h2 {
 .foto img {
   display: block;
   width: 100%;
-  height: 100%;
-  min-height: 180px;
-  max-height: 340px;
-  object-fit: cover;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  background: #efe6db;
 }
 
 .fotos.una .foto img {
-  min-height: 240px;
-  max-height: 460px;
+  width: auto;
+  max-width: 100%;
+  max-height: min(62vh, 560px);
+  margin: 0 auto;
 }
 
 .fotos.collage .foto {
@@ -225,19 +227,11 @@ h2 {
 }
 
 .fotos.collage .foto img {
+  width: 100%;
+  height: auto;
   min-height: 0;
   max-height: none;
-  height: 168px;
-  object-fit: cover;
-  object-position: center 20%;
-}
-
-.fotos.collage-2 .foto img {
-  height: 280px;
-}
-
-.fotos.collage-5 .foto:nth-child(3) img {
-  height: 190px;
+  object-fit: contain;
 }
 
 .foto figcaption {
@@ -417,19 +411,8 @@ h2 {
 }
 
 @media (max-width: 720px) {
-  .foto img,
   .fotos.una .foto img {
-    min-height: 180px;
-    max-height: none;
-  }
-
-  .fotos.collage-2 .foto img,
-  .fotos.collage-5 .foto img {
-    height: 150px;
-  }
-
-  .fotos.collage-5 .foto:nth-child(3) img {
-    height: 170px;
+    max-height: min(58vh, 520px);
   }
 
   .tarjeta.portada,
