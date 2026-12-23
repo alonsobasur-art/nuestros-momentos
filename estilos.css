@@ -592,6 +592,22 @@ h2 {
   box-shadow: 0 4px 12px rgba(40, 24, 10, 0.28);
 }
 
+.musica-aviso {
+  margin: 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.94);
+  border: 1px solid #d2be96;
+  color: #6a2a22;
+  font-family: "Kalam", "Nunito", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.musica-aviso[hidden] {
+  display: none;
+}
+
 .musica-botones {
   display: flex;
   gap: 4px;

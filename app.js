@@ -844,39 +844,72 @@ visor.addEventListener("click", (evento) => {
 const botonPausa = document.getElementById("musica-pausa");
 const botonMenos = document.getElementById("musica-menos");
 const botonMas = document.getElementById("musica-mas");
+const avisoMusica = document.getElementById("musica-aviso");
 let reproductorMusica = null;
 let musicaLista = false;
 let musicaSonando = false;
 let volumenMusica = 42;
 let musicaPedida = true;
+let musicaConSonido = false;
+let musicaGestoPendiente = false;
+let musicaTiempoPrevio = 0;
 
 function actualizarBotonMusica() {
+  if (avisoMusica) avisoMusica.hidden = musicaConSonido;
   if (!botonPausa) return;
-  botonPausa.textContent = musicaSonando ? "Pausa" : "Play";
-  botonPausa.setAttribute("aria-label", musicaSonando ? "Pausar canción" : "Reproducir canción");
+  if (musicaSonando && musicaConSonido) {
+    botonPausa.textContent = "Pausa";
+    botonPausa.setAttribute("aria-label", "Pausar canción");
+  } else {
+    botonPausa.textContent = "Oír";
+    botonPausa.setAttribute("aria-label", "Reproducir canción");
+  }
 }
 
 function aplicarVolumenMusica() {
   if (reproductorMusica && musicaLista) reproductorMusica.setVolume(volumenMusica);
 }
 
-function reproducirMusica() {
-  if (!reproductorMusica || !musicaLista) return;
+function reproducirMusica(conSonido) {
   musicaPedida = true;
-  reproductorMusica.unMute();
-  aplicarVolumenMusica();
+  if (conSonido) {
+    musicaConSonido = true;
+    musicaGestoPendiente = false;
+  } else {
+    musicaGestoPendiente = true;
+  }
+  if (!reproductorMusica || !musicaLista) return;
+  if (musicaConSonido) {
+    reproductorMusica.unMute();
+    aplicarVolumenMusica();
+  } else {
+    reproductorMusica.mute();
+  }
   reproductorMusica.playVideo();
+  actualizarBotonMusica();
 }
 
 function pausarMusica() {
-  if (!reproductorMusica || !musicaLista) return;
   musicaPedida = false;
+  musicaGestoPendiente = false;
+  if (!reproductorMusica || !musicaLista) return;
   reproductorMusica.pauseVideo();
 }
 
 function arrancarMusicaSiHaceFalta() {
-  if (!musicaPedida || musicaSonando) return;
-  reproducirMusica();
+  if (!musicaPedida) return;
+  reproducirMusica(true);
+}
+
+function vigilarMusica() {
+  if (!reproductorMusica || !musicaLista || !reproductorMusica.getCurrentTime) return;
+  const tiempo = reproductorMusica.getCurrentTime() || 0;
+  const avanzando = tiempo > musicaTiempoPrevio + 0.15;
+  musicaTiempoPrevio = tiempo;
+  const muda = reproductorMusica.isMuted && reproductorMusica.isMuted();
+  musicaSonando = avanzando || (reproductorMusica.getPlayerState && reproductorMusica.getPlayerState() === 1);
+  if (musicaSonando && !muda) musicaConSonido = true;
+  actualizarBotonMusica();
 }
 
 window.onYouTubeIframeAPIReady = function () {
@@ -888,16 +921,18 @@ window.onYouTubeIframeAPIReady = function () {
       autoplay: 1,
       loop: 1,
       playlist: "0R4ZiXlWig8",
-      controls: 0,
+      controls: 1,
       modestbranding: 1,
       rel: 0,
-      playsinline: 1
+      playsinline: 1,
+      origin: window.location.origin
     },
     events: {
       onReady: (evento) => {
         musicaLista = true;
         evento.target.setVolume(volumenMusica);
-        evento.target.playVideo();
+        if (musicaGestoPendiente || musicaConSonido) reproducirMusica(true);
+        else reproducirMusica(false);
       },
       onStateChange: (evento) => {
         musicaSonando = evento.data === YT.PlayerState.PLAYING;
@@ -906,16 +941,27 @@ window.onYouTubeIframeAPIReady = function () {
           evento.target.seekTo(0);
           evento.target.playVideo();
         }
+      },
+      onError: () => {
+        musicaSonando = false;
+        musicaConSonido = false;
+        if (avisoMusica) {
+          avisoMusica.hidden = false;
+          avisoMusica.textContent = "No se pudo cargar la canción";
+        }
+        actualizarBotonMusica();
       }
     }
   });
 };
 
+if (window.YT && window.YT.Player) window.onYouTubeIframeAPIReady();
+
 if (botonPausa) {
   botonPausa.addEventListener("click", (evento) => {
     evento.stopPropagation();
-    if (musicaSonando) pausarMusica();
-    else reproducirMusica();
+    if (musicaSonando && musicaConSonido) pausarMusica();
+    else reproducirMusica(true);
   });
 }
 if (botonMenos) {
@@ -940,3 +986,4 @@ document.addEventListener("pointerdown", (evento) => {
   arrancarMusicaSiHaceFalta();
 });
 actualizarBotonMusica();
+setInterval(vigilarMusica, 400);
