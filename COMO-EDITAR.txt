@@ -15,7 +15,7 @@ Pasos:
 4. Guarda con Ctrl + S
 5. Abre index.html o recarga la página
 
-La web se llama El primer año de infinitos.
+La web se llama Nuestro año de novios.
 Va del 2 de marzo a diciembre, porque ese día
 empezasteis a salir y se la darás a finales de año.
 Se mira tarjeta a tarjeta, con los botones Atrás y Siguiente.
@@ -26,7 +26,7 @@ Qué puedes cambiar:
 - El texto de arriba
 - El título y el texto de cada mes
 - El pie de cada foto
-- El texto del final
+- El título, la frase de apertura y el texto del final
 
 Los meses sin fotos no aparecen en la web.
 Si más adelante quieres añadir fotos a un mes, dímelo.

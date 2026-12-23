@@ -1,11 +1,13 @@
 :root {
-  --fondo: #f4ece3;
-  --papel: #fffaf4;
-  --tinta: #2c241c;
-  --suave: #6d5f52;
-  --linea: #e4d5c4;
-  --acento: #9a4d3a;
-  --sombra: 0 18px 40px rgba(70, 46, 28, 0.12);
+  --fondo: #d9c7a6;
+  --papel: #f6efdf;
+  --tinta: #2a261f;
+  --suave: #5d564b;
+  --linea: #cbb892;
+  --acento: #b53a2a;
+  --margen: #d7a39a;
+  --cinta: #e2c56a;
+  --sombra: 3px 5px 0 rgba(70, 52, 28, 0.16);
 }
 
 * {
@@ -20,8 +22,11 @@ html, body {
 
 body {
   font-family: "Nunito", "Segoe UI", sans-serif;
-  background:
-    radial-gradient(circle at top, #fbf6ef 0%, var(--fondo) 42%, #efe4d6 100%);
+  background-color: var(--fondo);
+  background-image:
+    radial-gradient(rgba(90, 64, 32, 0.08) 0.7px, transparent 0.8px),
+    linear-gradient(180deg, #e4d3b0 0%, var(--fondo) 48%, #cdb892 100%);
+  background-size: 7px 7px, auto;
   color: var(--tinta);
 }
 
@@ -37,9 +42,10 @@ body {
 .progreso {
   margin: 0;
   text-align: center;
-  color: var(--suave);
+  color: #3f382c;
+  font-family: "Kalam", "Nunito", sans-serif;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 1.15rem;
 }
 
 .mazo {
@@ -54,9 +60,16 @@ body {
   inset: 0;
   display: none;
   flex-direction: column;
-  background: var(--papel);
-  border: 1px solid var(--linea);
-  border-radius: 24px;
+  background-color: var(--papel);
+  background-image:
+    linear-gradient(90deg, transparent 34px, var(--margen) 34px, var(--margen) 36px, transparent 36px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 27px,
+      rgba(120, 96, 58, 0.13) 27px 28px
+    );
+  border: 1px solid #b9a57c;
+  border-radius: 4px 10px 6px 8px;
   box-shadow: var(--sombra);
   overflow: hidden;
 }
@@ -74,18 +87,17 @@ body {
 }
 
 .etiqueta {
-  margin: 0 0 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font-size: 0.75rem;
+  margin: 0 0 8px;
+  font-family: "Kalam", "Nunito", sans-serif;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--acento);
 }
 
 h1, h2 {
   margin: 0;
-  font-family: "Fraunces", Georgia, serif;
-  font-weight: 650;
+  font-family: "Kalam", "Nunito", sans-serif;
+  font-weight: 700;
   line-height: 1.15;
 }
 
@@ -115,6 +127,34 @@ h2 {
   color: var(--acento);
 }
 
+.tarjeta.cierre {
+  overflow: hidden;
+}
+
+.tarjeta.cierre h2 {
+  max-width: 18ch;
+  margin: 0 auto;
+}
+
+.cierre-apertura {
+  margin: 16px auto 0;
+  max-width: 36rem;
+  font-size: 1.08rem;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+.cierre-cuerpo {
+  margin: 8px auto 0;
+  max-width: 36rem;
+}
+
+.tarjeta.cierre .texto {
+  margin: 12px 0 0;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
 .tarjeta-texto {
   padding: 14px 18px 4px;
   flex: 0 0 auto;
@@ -125,17 +165,16 @@ h2 {
 }
 
 .tarjeta:not(.portada):not(.cierre):not(.sin-fotos) .texto {
-  font-size: 0.92rem;
-  line-height: 1.4;
+  font-size: 0.88rem;
+  line-height: 1.35;
 }
 
 .periodo {
   margin: 0;
   color: var(--acento);
-  font-size: 0.82rem;
+  font-family: "Kalam", "Nunito", sans-serif;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .tarjeta-texto h2 {
@@ -185,13 +224,28 @@ h2 {
 }
 
 .foto {
+  position: relative;
   margin: 0;
-  background: #fffaf4;
-  border: 6px solid #fffaf4;
-  border-radius: 10px;
+  background: #fffdf8;
+  border: 7px solid #fffdf8;
+  border-bottom-width: 18px;
+  border-radius: 2px;
   overflow: hidden;
   cursor: pointer;
-  box-shadow: 0 10px 22px rgba(70, 46, 28, 0.16);
+  box-shadow: 1px 2px 0 rgba(70, 52, 28, 0.18);
+}
+
+.foto::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 46px;
+  height: 12px;
+  background: var(--cinta);
+  opacity: 0.88;
+  transform: translate(-50%, -2px) rotate(-3deg);
+  z-index: 1;
 }
 
 .foto img {
@@ -200,7 +254,7 @@ h2 {
   height: 100%;
   min-height: 0;
   object-fit: contain;
-  background: #efe6db;
+  background: #efe4cf;
 }
 
 .fotos.una .foto,
@@ -220,9 +274,11 @@ h2 {
 }
 
 .foto figcaption {
-  padding: 4px 6px 2px;
-  font-size: 0.72rem;
-  color: var(--suave);
+  padding: 3px 4px 0;
+  font-family: "Kalam", "Nunito", sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.15;
+  color: var(--tinta);
   flex: 0 0 auto;
 }
 
@@ -233,21 +289,23 @@ h2 {
 }
 
 .boton {
-  border: 0;
+  border: 1px solid #8d2c20;
   background: var(--acento);
-  color: #fffaf4;
-  border-radius: 999px;
-  padding: 12px 22px;
+  color: #fff8ee;
+  border-radius: 3px 8px 4px 7px;
+  padding: 10px 20px;
   min-width: 130px;
-  font: inherit;
+  font-family: "Kalam", "Nunito", sans-serif;
+  font-size: 1.15rem;
   font-weight: 700;
   cursor: pointer;
+  box-shadow: 2px 3px 0 rgba(70, 52, 28, 0.18);
 }
 
 .boton.secundario {
-  background: var(--papel);
+  background: #fff8ea;
   color: var(--tinta);
-  border: 1px solid var(--linea);
+  border: 1px solid #b9a57c;
 }
 
 .boton:disabled {
@@ -318,7 +376,8 @@ h2 {
 .visor img {
   max-width: min(960px, 100%);
   max-height: 78vh;
-  border-radius: 12px;
+  border: 8px solid #fffdf8;
+  border-radius: 2px;
   object-fit: contain;
 }
 
@@ -447,12 +506,13 @@ h2 {
   position: absolute;
   top: 16px;
   right: 16px;
-  border: 0;
-  background: #fffaf4;
+  border: 1px solid #b9a57c;
+  background: #fff8ea;
   color: var(--tinta);
-  border-radius: 999px;
+  border-radius: 3px 8px 4px 7px;
   padding: 8px 14px;
-  font: inherit;
+  font-family: "Kalam", "Nunito", sans-serif;
+  font-size: 1.05rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -478,6 +538,35 @@ h2 {
   .tarjeta.portada,
   .tarjeta.cierre,
   .tarjeta.sin-fotos {
-    padding: 28px 20px;
+    padding: 22px 16px;
+  }
+
+  .tarjeta.cierre h2 {
+    font-size: 1.55rem;
+  }
+
+  .cierre-apertura {
+    margin-top: 12px;
+    font-size: 0.98rem;
+  }
+
+  .tarjeta.cierre .texto {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    line-height: 1.38;
+  }
+
+  .tarjeta {
+    background-image:
+      linear-gradient(90deg, transparent 18px, var(--margen) 18px, var(--margen) 20px, transparent 20px),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0 27px,
+        rgba(120, 96, 58, 0.13) 27px 28px
+      );
+  }
+
+  .foto figcaption {
+    font-size: 0.7rem;
   }
 }

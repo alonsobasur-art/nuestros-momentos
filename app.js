@@ -78,7 +78,7 @@ function crearPortada() {
   carta.querySelector("h1").textContent = CONTENIDO.titulo;
   carta.querySelector(".subtitulo").textContent = CONTENIDO.subtitulo;
   carta.querySelector(".intro").textContent = CONTENIDO.intro;
-  carta.querySelector(".rango").textContent = CONTENIDO.fechaInicio + " → final de año";
+  carta.querySelector(".rango").textContent = CONTENIDO.fechaInicio + " → el día que te la dé";
   return carta;
 }
 
@@ -129,12 +129,20 @@ function crearCierre() {
   const carta = document.createElement("article");
   carta.className = "tarjeta cierre";
   carta.innerHTML = `
-    <p class="etiqueta">Final de año</p>
+    <p class="etiqueta">primer año de novios</p>
     <h2></h2>
-    <p class="texto"></p>
+    <p class="cierre-apertura"></p>
+    <div class="cierre-cuerpo"></div>
   `;
   carta.querySelector("h2").textContent = CONTENIDO.cierreTitulo;
-  carta.querySelector(".texto").textContent = CONTENIDO.cierreTexto;
+  carta.querySelector(".cierre-apertura").textContent = CONTENIDO.cierreApertura || "";
+  const cuerpo = carta.querySelector(".cierre-cuerpo");
+  (CONTENIDO.cierreTexto || "").split(/\n\s*\n/).filter(Boolean).forEach((parrafo) => {
+    const p = document.createElement("p");
+    p.className = "texto";
+    p.textContent = parrafo;
+    cuerpo.appendChild(p);
+  });
   return carta;
 }
 
