@@ -272,7 +272,7 @@ h2 {
   top: 0;
   z-index: 12;
   will-change: transform;
-  filter: drop-shadow(1px 2px 2px rgba(50, 36, 18, 0.22));
+  filter: none;
 }
 
 .tapa-portada .pegatina {
@@ -569,9 +569,60 @@ h2 {
   width: 24px;
 }
 
+.musica {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.musica iframe,
+#reproductor-yt {
+  width: 148px;
+  height: 84px;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #1a120c;
+  box-shadow: 0 4px 12px rgba(40, 24, 10, 0.28);
+}
+
+.musica-botones {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(255, 250, 240, 0.94);
+  border: 1px solid #d2be96;
+  border-radius: 999px;
+  box-shadow: 0 2px 0 rgba(70, 52, 28, 0.1);
+}
+
+.musica-botones button {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: #fffaf1;
+  color: #3f382c;
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.musica-botones button:hover {
+  background: #f3e6cc;
+}
+
 .controles {
   position: relative;
-  z-index: 6;
+  z-index: 16;
   display: flex;
   justify-content: center;
   gap: 12px;
@@ -988,5 +1039,16 @@ h2 {
 
   .intro {
     padding: 12px 12px;
+  }
+
+  .musica {
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .musica iframe,
+  #reproductor-yt {
+    width: 112px;
+    height: 63px;
   }
 }

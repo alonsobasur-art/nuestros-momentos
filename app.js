@@ -64,7 +64,8 @@ const CATALOGO = [
   "eva-seele.png", "eva-logo.png", "eva-titulo.png",
   "gaga-chromatica.png", "gaga-btw.png", "gaga-btw-logo.png", "gaga-fame.png",
   "gaga-badromance.png", "gaga-poker.png", "gaga-mayhem.png",
-  "acdc-logo.png", "acdc-rayo.png", "acdc-highway.png", "acdc-highvoltage.png", "acdc-tnt.png"
+  "acdc-logo.png", "acdc-rayo.png", "acdc-highway.png", "acdc-highvoltage.png", "acdc-tnt.png",
+  "buffet.png"
 ];
 
 const ANCHAS = new Set([
@@ -119,7 +120,8 @@ const PEGATINAS = {
     { src: "stickers/gaga-chromatica.png", sitio: "lado-izq", giro: 6, tam: "mediana", ancha: true, extra: true },
     { src: "stickers/eva-asuka.png", sitio: "lado-der", giro: -5, tam: "grande", extra: true },
     { src: "stickers/op-jolly.png", sitio: "lado-izq-bajo", giro: -4, tam: "pequena", extra: true },
-    { src: "stickers/mh-skullette-frankie.png", sitio: "lado-der-bajo", giro: 10, tam: "pequena", extra: true }
+    { src: "stickers/mh-skullette-frankie.png", sitio: "lado-der-bajo", giro: 10, tam: "pequena", extra: true },
+    { src: "stickers/buffet.png", sitio: "lado-izq-bajo", giro: 8, tam: "mediana" }
   ],
   marzo: [
     { src: "stickers/op-usopp.png", sitio: "junto-titulo", giro: 12, tam: "mediana" },
@@ -198,7 +200,8 @@ const PEGATINAS = {
     { src: "stickers/op-jolly-brook.png", sitio: "lado-izq-bajo", giro: -13, tam: "pequena", extra: true },
     { src: "stickers/miku-kei.png", sitio: "lado-der-bajo", giro: 6, tam: "pequena", extra: true },
     { src: "stickers/op-sombrero.png", sitio: "arriba-izq", giro: 12, tam: "pequena", extra: true },
-    { src: "stickers/mh-skullette-draculaura.png", sitio: "arriba-der", giro: -8, tam: "pequena", extra: true }
+    { src: "stickers/mh-skullette-draculaura.png", sitio: "arriba-der", giro: -8, tam: "pequena", extra: true },
+    { src: "stickers/buffet.png", sitio: "lado-der-bajo", giro: -7, tam: "mediana" }
   ]
 };
 
@@ -491,6 +494,16 @@ function taparPortada(carta) {
     activarHielo(imagen);
     capa.appendChild(imagen);
   });
+  const buffet = document.createElement("img");
+  buffet.className = "pegatina tapa";
+  buffet.src = "stickers/buffet.png";
+  buffet.alt = "";
+  buffet.style.left = (movil ? 44 : 47) + "%";
+  buffet.style.top = (movil ? 46 : 45) + "%";
+  buffet.style.width = (movil ? 54 : 78) + "px";
+  buffet.style.setProperty("--giro", "-6deg");
+  activarHielo(buffet);
+  capa.appendChild(buffet);
   carta.appendChild(capa);
 }
 
@@ -525,7 +538,7 @@ function pintarPieza(pieza) {
   pieza.el.style.transform = "translate3d(" + pieza.x + "px," + pieza.y + "px,0) rotate(" + pieza.giro + "deg)";
 }
 
-function levantarPegatina(pieza) {
+function levantarPegatina(pieza, destino) {
   if (pieza.libre) return;
   const imagen = pieza.el;
   if (!pieza.sw || !pieza.sh) {
@@ -535,8 +548,10 @@ function levantarPegatina(pieza) {
     pieza.sw = caja.width;
     pieza.sh = caja.height;
   }
-  pieza.w = imagen.offsetWidth || pieza.sw;
-  pieza.h = imagen.offsetHeight || pieza.sh;
+  if (!pieza.w || !pieza.h) {
+    pieza.w = pieza.el.offsetWidth || pieza.sw;
+    pieza.h = pieza.el.offsetHeight || pieza.sh;
+  }
   pieza.x = pieza.sx;
   pieza.y = pieza.sy;
   pieza.libre = true;
@@ -551,8 +566,14 @@ function levantarPegatina(pieza) {
   imagen.style.bottom = "auto";
   imagen.style.margin = "0";
   hieloZ += 1;
+  if (hieloZ > 14) {
+    hieloZ = 13;
+    document.querySelectorAll(".pegatina.libre").forEach((otra) => {
+      otra.style.zIndex = "12";
+    });
+  }
   imagen.style.zIndex = String(hieloZ);
-  document.body.appendChild(imagen);
+  (destino || document.querySelector(".escena") || document.body).appendChild(imagen);
   pintarPieza(pieza);
 }
 
@@ -648,7 +669,7 @@ function limpiarConPuntero(x, y) {
   if (Math.hypot(dx, dy) < 1.2) return;
 
   asegurarCacheTapas();
-  const radio = window.innerWidth <= 768 ? 96 : 148;
+  const radio = window.innerWidth <= 768 ? 88 : 120;
   const pendientes = [];
   tapasHielo.forEach((pieza) => {
     if (arrastreHielo && arrastreHielo.pieza === pieza) return;
@@ -661,17 +682,33 @@ function limpiarConPuntero(x, y) {
     const dist = Math.hypot(x - cx, y - cy);
     const alcance = radio + Math.max(sw, sh) * 0.28;
     if (dist > alcance) return;
+    if (pieza.libre && dist > radio * 0.55) return;
     pendientes.push({ pieza, cx, cy, dist, alcance });
   });
-  pendientes.forEach((item) => {
+  pendientes.sort((a, b) => a.dist - b.dist);
+  const lote = document.createDocumentFragment();
+  pendientes.forEach((item, indiceHit) => {
     const pieza = item.pieza;
-    levantarPegatina(pieza);
+    if (!pieza.libre) {
+      pieza.w = pieza.sw;
+      pieza.h = pieza.sh;
+    }
+    levantarPegatina(pieza, lote);
     const fuera = item.cx <= x ? -1 : 1;
     const fuerza = Math.max(0.45, 1 - item.dist / item.alcance);
-    pieza.vx = pieza.vx * 0.28 + fuera * (30 + fuerza * 26);
-    pieza.vy = pieza.vy * 0.28 + (item.cy < y ? -1 : 1) * fuerza * 1.6;
-    deslizHielo.add(pieza);
+    if (indiceHit < 14 && deslizHielo.size < 16) {
+      pieza.vx = pieza.vx * 0.28 + fuera * (30 + fuerza * 26);
+      pieza.vy = pieza.vy * 0.28 + (item.cy < y ? -1 : 1) * fuerza * 1.6;
+      deslizHielo.add(pieza);
+    } else {
+      pieza.x += fuera * (36 + fuerza * 48);
+      pieza.y += (item.cy < y ? -1 : 1) * fuerza * 8;
+      pieza.vx = 0;
+      pieza.vy = 0;
+      pintarPieza(pieza);
+    }
   });
+  if (lote.childNodes.length) (document.querySelector(".escena") || document.body).appendChild(lote);
   if (pendientes.length && !animandoDesliz) {
     animandoDesliz = true;
     requestAnimationFrame(pasoDeslizHielo);
@@ -689,7 +726,7 @@ function empujarHielo(pieza, vx, vy) {
 }
 
 function pasoDeslizHielo() {
-  const rozamiento = 0.952;
+  const rozamiento = 0.86;
   const anchoVista = window.innerWidth;
   const altoVista = window.innerHeight;
   deslizHielo.forEach((pieza) => {
@@ -803,3 +840,103 @@ visorCerrar.addEventListener("click", cerrarVisor);
 visor.addEventListener("click", (evento) => {
   if (evento.target === visor) cerrarVisor();
 });
+
+const botonPausa = document.getElementById("musica-pausa");
+const botonMenos = document.getElementById("musica-menos");
+const botonMas = document.getElementById("musica-mas");
+let reproductorMusica = null;
+let musicaLista = false;
+let musicaSonando = false;
+let volumenMusica = 42;
+let musicaPedida = true;
+
+function actualizarBotonMusica() {
+  if (!botonPausa) return;
+  botonPausa.textContent = musicaSonando ? "Pausa" : "Play";
+  botonPausa.setAttribute("aria-label", musicaSonando ? "Pausar canción" : "Reproducir canción");
+}
+
+function aplicarVolumenMusica() {
+  if (reproductorMusica && musicaLista) reproductorMusica.setVolume(volumenMusica);
+}
+
+function reproducirMusica() {
+  if (!reproductorMusica || !musicaLista) return;
+  musicaPedida = true;
+  reproductorMusica.unMute();
+  aplicarVolumenMusica();
+  reproductorMusica.playVideo();
+}
+
+function pausarMusica() {
+  if (!reproductorMusica || !musicaLista) return;
+  musicaPedida = false;
+  reproductorMusica.pauseVideo();
+}
+
+function arrancarMusicaSiHaceFalta() {
+  if (!musicaPedida || musicaSonando) return;
+  reproducirMusica();
+}
+
+window.onYouTubeIframeAPIReady = function () {
+  reproductorMusica = new YT.Player("reproductor-yt", {
+    videoId: "0R4ZiXlWig8",
+    width: 148,
+    height: 84,
+    playerVars: {
+      autoplay: 1,
+      loop: 1,
+      playlist: "0R4ZiXlWig8",
+      controls: 0,
+      modestbranding: 1,
+      rel: 0,
+      playsinline: 1
+    },
+    events: {
+      onReady: (evento) => {
+        musicaLista = true;
+        evento.target.setVolume(volumenMusica);
+        evento.target.playVideo();
+      },
+      onStateChange: (evento) => {
+        musicaSonando = evento.data === YT.PlayerState.PLAYING;
+        actualizarBotonMusica();
+        if (evento.data === YT.PlayerState.ENDED) {
+          evento.target.seekTo(0);
+          evento.target.playVideo();
+        }
+      }
+    }
+  });
+};
+
+if (botonPausa) {
+  botonPausa.addEventListener("click", (evento) => {
+    evento.stopPropagation();
+    if (musicaSonando) pausarMusica();
+    else reproducirMusica();
+  });
+}
+if (botonMenos) {
+  botonMenos.addEventListener("click", (evento) => {
+    evento.stopPropagation();
+    volumenMusica = Math.max(0, volumenMusica - 12);
+    aplicarVolumenMusica();
+    arrancarMusicaSiHaceFalta();
+  });
+}
+if (botonMas) {
+  botonMas.addEventListener("click", (evento) => {
+    evento.stopPropagation();
+    volumenMusica = Math.min(100, volumenMusica + 12);
+    aplicarVolumenMusica();
+    arrancarMusicaSiHaceFalta();
+  });
+}
+
+document.addEventListener("pointerdown", (evento) => {
+  if (evento.target.closest && evento.target.closest(".musica")) return;
+  arrancarMusicaSiHaceFalta();
+});
+actualizarBotonMusica();
