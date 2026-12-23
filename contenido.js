@@ -13,11 +13,12 @@
 */
 
 const CONTENIDO = {
-  etiqueta: "primer año de novios",
-  titulo: "Nuestro año de novios",
-  subtitulo: "Del 2 de marzo hasta el día que te la dé",
+  etiqueta: "primer año de novbios",
+  titulo: "Nuestro año de novbios",
+  subtitulo: "Del 2 de marzo hasta el infinito de nuestros días",
   fechaInicio: "2 de marzo de 2026",
-  intro: "El 2 de marzo me dijiste que sí. La segunda vez que me dices que sí, XD, porque la primera en el pueblo fue un poco marronero. Esta web recoge nuestro primer año de novios, mes a mes, hasta el día que te la dé. Es un regalo recopilatorio de todo lo que hemos vivido y de los momentos que tenemos inmortalizados.",
+  fechaFin: "hasta el infinito",
+  intro: "El 2 de marzo empezamos a salir juntos, ya que la primera vez que te lo pedí fue en un hotel y no creía que fuese lo apropiado para empezar a salir con el amor de mi vida. Esta web recoge el principio de nuestra historia y algunos de los mejores momentos que hemos vivido juntos. Es un regalo recopilatorio de todo lo que hemos pasado y de los recuerdos que tenemos inmortalizados. Te quiero mucho.",
   cierreTitulo: "Para el primer año de infinitos",
   cierreApertura: "Eres una de las personas que más me ha hecho vivir este primer año.",
   cierreTexto: "Te quiero mucho, en serio. Eres muy importante para mí. Quiero formar una familia contigo, de las de verdad.\n\nA veces me cuesta decir en voz alta ciertas cosas, como que te quiero o que eres la mujer de mi vida. Ya sabes que se me da mal expresarme con esto. Pero quiero que sepas que lo tengo siempre presente, aunque no te lo suelte todo el rato.\n\nNunca jamás voy a ver ni a buscar ningún tipo de sustituta para absolutamente nada.\n\nEres la mujer de mis sueños y, si fuese posible, quiero que seas la mujer de mi vida para el resto de mis días.",
@@ -27,14 +28,14 @@ const CONTENIDO = {
       id: "marzo",
       corto: "Mar",
       periodo: "Marzo 2026",
-      titulo: "El comienzo",
-      texto: "A partir del 2 de marzo empezamos a salir formalmente. Tenemos un montón de fotos juntos: muchas haciendo el idiota y otras muy bonitas.",
+      titulo: "El comienzo de nuestra relación",
+      texto: "A partir del 2 de marzo empezamos a salir formalmente. Las primeras fotos que nos hicimos la mayoría eran haciendo el tonto, pero tenemos alguna que está muy bonita.",
       fotos: [
-        { archivo: "fotos/2026-03-04-selfie.jpg", pie: "4 de marzo, sales como una diva" },
-        { archivo: "fotos/2026-03-10-primer-plano.jpg", pie: "10 de marzo, cara de pato" },
-        { archivo: "fotos/2026-03-13-puente.jpg", pie: "13 de marzo, los dos de chulos" },
-        { archivo: "fotos/2026-03-15-escaparate.jpg", pie: "15 de marzo, yo de señor mayor y tú señalando a la niña anime" },
-        { archivo: "fotos/2026-03-15-metro.jpg", pie: "15 de marzo, en el metro, modo meme" }
+        { archivo: "fotos/2026-03-04-selfie.jpg", pie: "4 de marzo, sales como una diva (te quiero mucho)" },
+        { archivo: "fotos/2026-03-10-primer-plano.jpg", pie: "10 de marzo, cara de patata xD" },
+        { archivo: "fotos/2026-03-13-puente.jpg", pie: "13 de marzo, los dos aquí haciéndonos el chulo. Le tengo mucho cariño a esta foto porque es de las primeras" },
+        { archivo: "fotos/2026-03-15-escaparate.jpg", pie: "15 de marzo, yo de señor mayor y tú señalando a una niña de anime" },
+        { archivo: "fotos/2026-03-15-metro.jpg", pie: "15 de marzo, en el metro xD" }
       ]
     },
     {
@@ -42,7 +43,7 @@ const CONTENIDO = {
       corto: "Abr",
       periodo: "Abril 2026",
       titulo: "Abril",
-      texto: "Abril fue de vernos como podíamos, a pesar de los 200 y pico kilómetros. Empecé a meterte más en mi mundo y a que vieras que Madrid tampoco era para tanto. Aquí te estaba haciendo un poco más pija: Villaverde, café y calle. Y un día te solté lo de Sempiterno, XD. Siempre venías muy ilusionada. Aunque tocara esperar o comerte horas de viaje, siempre lo pasábamos bien.",
+      texto: "Abril fue de vernos como podíamos, a pesar de los 200 y pico kilómetros. Empecé a meterte más en mi mundo y a que vieras que Madrid tampoco era para tanto. Aquí te estaba haciendo un poco más pija: Villaverde, café y calle. Y un día te solté lo de Sempiterno, xD. Siempre venías muy ilusionada. Aunque tocara esperar o comerte horas de viaje, siempre lo pasábamos bien.",
       fotos: [
         { archivo: "fotos/2026-04-05-selfie.jpg", pie: "5 de abril, foto muy cuca" },
         { archivo: "fotos/2026-04-17-villaverde.jpg", pie: "17 de abril, Villaverde Alto, esperando con las ganas intactas" },
@@ -69,7 +70,7 @@ const CONTENIDO = {
       corto: "Jun",
       periodo: "Junio 2026",
       titulo: "Cine",
-      texto: "No sé por qué aquí solo tengo una foto, pero creo que estábamos viendo una peli. Este año nos habría rentado muchísimo pillar la tarjeta de Cinesa, porque habremos visto unas 8 o 10 películas. En todas me lo he pasado genial. No es solo ver una peli: es ir contigo, riéndonos, haciendo el idiota y siendo los más graciosos. Eso, siendo novios, se valora un montón.",
+      texto: "No sé por qué aquí solo tengo una foto, pero creo que estábamos viendo una peli. Este año nos habría rentado muchísimo pillar la tarjeta de Cinesa, porque habremos visto unas 8 o 10 películas. En todas me lo he pasado genial. No es solo ver una peli: es ir contigo, riéndonos, haciendo el idiota y siendo los más graciosos. Eso, siendo novbios, se valora un montón.",
       fotos: [
         { archivo: "fotos/2026-06-23-cine.jpg", pie: "23 de junio, en el cine. Creo que estábamos viendo una peli" }
       ]
@@ -79,9 +80,9 @@ const CONTENIDO = {
       corto: "Ago",
       periodo: "Agosto 2026",
       titulo: "Agosto",
-      texto: "Aquí he añadido una foto.",
+      texto: "Una foto muy nuestra, Valladolid y las primeras compras para la proto casa.",
       fotos: [
-        { archivo: "fotos/2026-08-11-espejo.jpg", pie: "Sé que no es de aquí. No sabía la fecha, no la encuentro. Foto muy importante para nosotros, XD" },
+        { archivo: "fotos/2026-08-11-espejo.jpg", pie: "Sé que no es de aquí. No sabía la fecha, no la encuentro. Foto muy importante para nosotros, xD" },
         { archivo: "fotos/2026-08-23-pasaje.jpg", pie: "23 de agosto, foto muy guay: fuimos a visitar tu tierra odiada, Valladolid" },
         { archivo: "fotos/2026-08-30-compras.jpg", pie: "30 de agosto, empezamos a comprar cosas para nuestra \"proto casa\", que vivo con mi madre y demás" }
       ]
@@ -91,7 +92,7 @@ const CONTENIDO = {
       corto: "Nov",
       periodo: "Noviembre 2026",
       titulo: "Noviembre",
-      texto: "Hay 7 fotos. Sales muy bien con la hamburguesa y las flores que por fin te regalé, las que tanto querías. Es la segunda tanda: la primera la perdimos o se la dimos a una amiga. El 19 estabas supermona. El 21 fuimos a las tiendas frikis de Madrid centro, no tenía ni idea de que hubiera sitios tan guapos, y luego sushi con humo. El 22 me ha salido de ahí subir la de rockeros.",
+      texto: "Sales muy bien con la hamburguesa y las flores que por fin te regalé, las que tanto querías. Es la segunda tanda: la primera la perdimos o se la dimos a una amiga. El 19 estabas supermona. El 21 fuimos a las tiendas frikis de Madrid centro, no tenía ni idea de que hubiera sitios tan guapos, y luego sushi con humo. El 22 me ha salido de ahí subir la de rockeros.",
       fotos: [
         { archivo: "fotos/2026-11-10-flores.jpg", pie: "Hamburguesa y las flores que tanto querías" },
         { archivo: "fotos/2026-11-19-cena.jpg", pie: "19 de noviembre, la cena. Estabas supermona" },
