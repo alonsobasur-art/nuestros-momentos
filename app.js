@@ -150,12 +150,12 @@ const PEGATINAS = {
   ],
   junio: [
     { src: "stickers/op-sanji.png", sitio: "junto-titulo", giro: -8, tam: "mediana" },
-    { src: "stickers/mh-draculaura-libros.png", sitio: "cine-izq-alto", giro: 10, tam: "grande" },
-    { src: "stickers/mh-spectra.png", sitio: "cine-der-alto", giro: -11, tam: "grande" },
-    { src: "stickers/op-nami.png", sitio: "cine-izq", giro: -5, tam: "mediana", extra: true },
-    { src: "stickers/gaga-chromatica.png", sitio: "cine-der", giro: 7, tam: "mediana", ancha: true, extra: true },
-    { src: "stickers/mh-clawdeen.png", sitio: "cine-izq-bajo", giro: 6, tam: "mediana", extra: true },
-    { src: "stickers/eva-asuka2.png", sitio: "cine-der-bajo", giro: -9, tam: "mediana", extra: true },
+    { src: "stickers/mh-draculaura-libros.png", sitio: "lado-izq-alto", giro: 10, tam: "grande" },
+    { src: "stickers/mh-spectra.png", sitio: "lado-der-alto", giro: -11, tam: "grande" },
+    { src: "stickers/op-nami.png", sitio: "lado-izq", giro: -5, tam: "mediana", extra: true },
+    { src: "stickers/gaga-chromatica.png", sitio: "lado-der", giro: 7, tam: "mediana", ancha: true, extra: true },
+    { src: "stickers/mh-clawdeen.png", sitio: "lado-izq-bajo", giro: 6, tam: "mediana", extra: true },
+    { src: "stickers/eva-asuka2.png", sitio: "lado-der-bajo", giro: -9, tam: "mediana", extra: true },
     { src: "stickers/miku-logo-en.png", sitio: "abajo-izq", giro: 4, tam: "pequena", ancha: true, extra: true },
     { src: "stickers/op-ace.png", sitio: "abajo-der", giro: -13, tam: "pequena", extra: true }
   ],
@@ -220,6 +220,17 @@ const WASHI = {
   ]
 };
 
+let hieloZ = 12;
+let arrastreHielo = null;
+const piezasHielo = [];
+const tapasHielo = [];
+const deslizHielo = new Set();
+let animandoDesliz = false;
+let ultimoPuntero = { x: 0, y: 0, listo: false };
+let cacheTapaSucia = true;
+let punteroPendiente = null;
+let framePuntero = false;
+
 document.title = CONTENIDO.titulo;
 crearFondoBomb();
 
@@ -254,7 +265,7 @@ document.addEventListener("keydown", (evento) => {
 let toqueX = null;
 let toqueEnPegatina = false;
 mazo.addEventListener("touchstart", (evento) => {
-  toqueEnPegatina = Boolean(evento.target.closest && evento.target.closest(".pegatina"));
+  toqueEnPegatina = Boolean(evento.target.closest && (evento.target.closest(".pegatina") || evento.target.closest(".tapa-portada")));
   toqueX = evento.changedTouches[0].clientX;
 }, { passive: true });
 mazo.addEventListener("touchend", (evento) => {
@@ -269,6 +280,18 @@ mazo.addEventListener("touchend", (evento) => {
   toqueX = null;
 }, { passive: true });
 
+function frasesDe(texto) {
+  return String(texto || "").split(/(?<=[.!?])\s+/).map((frase) => frase.trim()).filter(Boolean);
+}
+
+function ponerFrases(contenedor, texto) {
+  frasesDe(texto).forEach((frase) => {
+    const p = document.createElement("p");
+    p.textContent = frase;
+    contenedor.appendChild(p);
+  });
+}
+
 function crearPortada() {
   const carta = document.createElement("article");
   carta.className = "tarjeta portada";
@@ -276,13 +299,13 @@ function crearPortada() {
     <p class="etiqueta"></p>
     <h1></h1>
     <p class="subtitulo"></p>
-    <p class="intro"></p>
+    <div class="intro"></div>
     <p class="rango"></p>
   `;
   carta.querySelector(".etiqueta").textContent = CONTENIDO.etiqueta;
   carta.querySelector("h1").textContent = CONTENIDO.titulo;
   carta.querySelector(".subtitulo").textContent = CONTENIDO.subtitulo;
-  carta.querySelector(".intro").textContent = CONTENIDO.intro;
+  ponerFrases(carta.querySelector(".intro"), CONTENIDO.intro);
   carta.querySelector(".rango").textContent = CONTENIDO.fechaInicio + " → " + CONTENIDO.fechaFin;
   ponerPegatinas(carta, "portada");
   taparPortada(carta);
@@ -296,13 +319,15 @@ function crearMes(mes) {
   const bloqueTexto = document.createElement("div");
   bloqueTexto.className = "tarjeta-texto";
   bloqueTexto.innerHTML = `
-    <p class="periodo"></p>
-    <h2></h2>
-    <p class="texto"></p>
+    <div class="mes-cabecera">
+      <p class="periodo"></p>
+      <h2></h2>
+    </div>
+    <div class="mes-nota"></div>
   `;
   bloqueTexto.querySelector(".periodo").textContent = mes.periodo;
   bloqueTexto.querySelector("h2").textContent = mes.titulo;
-  bloqueTexto.querySelector(".texto").textContent = mes.texto;
+  ponerFrases(bloqueTexto.querySelector(".mes-nota"), mes.texto);
   carta.appendChild(bloqueTexto);
 
   if (mes.fotos.length > 0) {
@@ -310,19 +335,46 @@ function crearMes(mes) {
     const cantidad = mes.fotos.length;
     galeria.className = "fotos " + (cantidad === 1 ? "una" : "collage collage-" + cantidad);
 
-    mes.fotos.forEach((foto) => {
+    mes.fotos.forEach((foto, indiceFoto) => {
+      const marco = indiceFoto % 2 === 0 ? "marco-op" : "marco-mh";
       const figura = document.createElement("figure");
-      figura.className = "foto";
+      figura.className = "foto " + marco;
+
+      const marcoFoto = document.createElement("div");
+      marcoFoto.className = "foto-marco";
 
       const imagen = document.createElement("img");
+      imagen.className = "foto-img";
       imagen.src = foto.archivo;
       imagen.alt = foto.pie || mes.titulo;
+      marcoFoto.appendChild(imagen);
+
+      const adornos = marco === "marco-op"
+        ? [
+            { src: "stickers/op-jolly.png", sitio: "sup-izq" },
+            { src: "stickers/op-sombrero.png", sitio: "sup-der" },
+            { src: "stickers/op-sombrero.png", sitio: "inf-izq" },
+            { src: "stickers/op-jolly.png", sitio: "inf-der" }
+          ]
+        : [
+            { src: "stickers/mh-skullette.png", sitio: "sup-izq" },
+            { src: "stickers/mh-skullette.png", sitio: "sup-der" },
+            { src: "stickers/mh-skullette.png", sitio: "inf-izq" },
+            { src: "stickers/mh-skullette.png", sitio: "inf-der" }
+          ];
+      adornos.forEach((adorno) => {
+        const icono = document.createElement("img");
+        icono.className = "adorno " + adorno.sitio;
+        icono.src = adorno.src;
+        icono.alt = "";
+        marcoFoto.appendChild(icono);
+      });
 
       const pie = document.createElement("figcaption");
       pie.textContent = foto.pie || "";
 
-      figura.append(imagen, pie);
-      figura.addEventListener("click", () => abrirVisor(foto.archivo, foto.pie || mes.titulo));
+      figura.append(marcoFoto, pie);
+      figura.addEventListener("click", () => abrirVisor(foto.archivo, foto.pie || mes.titulo, marco));
       galeria.appendChild(figura);
     });
 
@@ -398,69 +450,144 @@ function taparPortada(carta) {
   const capa = document.createElement("div");
   capa.className = "pegatinas tapa-portada";
   capa.setAttribute("aria-hidden", "true");
-  const piezas = [];
-  for (let i = 0; i < 72; i += 1) piezas.push(CATALOGO[(i * 5) % CATALOGO.length]);
-  piezas.forEach((nombre, i) => {
+  const movil = window.innerWidth <= 768;
+  const cols = movil ? 12 : 18;
+  const rows = movil ? 20 : 18;
+  const total = cols * rows;
+  for (let i = 0; i < total; i += 1) {
+    const nombre = CATALOGO[(i * 5) % CATALOGO.length];
     const imagen = document.createElement("img");
     const ancha = ANCHAS.has(nombre);
     imagen.className = "pegatina tapa" + (ancha ? " ancha" : "");
     imagen.src = "stickers/" + nombre;
     imagen.alt = "";
-    const col = i % 8;
-    const row = Math.floor(i / 8);
-    imagen.style.left = (-8 + col * 13.4 + (i % 2) * 2) + "%";
-    imagen.style.top = (-8 + row * 11.4 + (i % 3)) + "%";
-    imagen.style.width = ancha ? "38%" : "32%";
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const jitterX = ((i * 7) % 5) - 2;
+    const jitterY = ((i * 11) % 5) - 2;
+    imagen.style.left = (-7 + col * (114 / Math.max(1, cols - 1)) + jitterX * 0.4) + "%";
+    imagen.style.top = (-7 + row * (114 / Math.max(1, rows - 1)) + jitterY * 0.4) + "%";
+    const base = movil ? 52 : 74;
+    const extra = (i % 4) * (movil ? 2 : 3);
+    imagen.style.width = (ancha ? base + (movil ? 16 : 26) : base + extra) + "px";
     imagen.style.setProperty("--giro", giroDe(i + 5) + "deg");
+    activarHielo(imagen);
+    capa.appendChild(imagen);
+  }
+  const centro = movil
+    ? [[28, 34], [46, 32], [62, 36], [34, 46], [52, 44], [68, 48], [30, 56], [50, 54], [66, 58], [40, 64], [58, 66]]
+    : [[34, 36], [46, 34], [58, 37], [42, 39], [51, 38], [38, 44], [50, 42], [62, 45], [36, 52], [49, 50], [61, 53], [42, 60], [55, 58], [64, 62], [40, 41], [54, 40], [47, 47], [44, 55], [57, 56], [36, 38], [48, 37], [60, 39], [43, 43], [56, 44]];
+  centro.forEach((punto, i) => {
+    const nombre = CATALOGO[(i * 7 + 3) % CATALOGO.length];
+    const imagen = document.createElement("img");
+    const ancha = ANCHAS.has(nombre);
+    imagen.className = "pegatina tapa" + (ancha ? " ancha" : "");
+    imagen.src = "stickers/" + nombre;
+    imagen.alt = "";
+    imagen.style.left = punto[0] + "%";
+    imagen.style.top = punto[1] + "%";
+    imagen.style.width = (ancha ? (movil ? 64 : 92) : (movil ? 54 : 78)) + "px";
+    imagen.style.setProperty("--giro", giroDe(i + 11) + "deg");
     activarHielo(imagen);
     capa.appendChild(imagen);
   });
   carta.appendChild(capa);
 }
 
-let hieloZ = 12;
-let arrastreHielo = null;
-
 function activarHielo(imagen) {
   imagen.draggable = false;
   imagen.style.pointerEvents = "auto";
+  const pieza = {
+    el: imagen,
+    giro: parseFloat(imagen.style.getPropertyValue("--giro")) || 0,
+    libre: false,
+    x: 0,
+    y: 0,
+    w: 0,
+    h: 0,
+    sx: 0,
+    sy: 0,
+    sw: 0,
+    sh: 0,
+    vx: 0,
+    vy: 0
+  };
+  imagen._hielo = pieza;
+  piezasHielo.push(pieza);
+  if (imagen.classList.contains("tapa")) {
+    tapasHielo.push(pieza);
+    imagen.addEventListener("load", () => { cacheTapaSucia = true; }, { once: true });
+  }
   imagen.addEventListener("pointerdown", empezarHielo);
 }
 
-function levantarPegatina(imagen) {
-  if (imagen.dataset.libre === "1") return;
-  const caja = imagen.getBoundingClientRect();
+function pintarPieza(pieza) {
+  pieza.el.style.transform = "translate3d(" + pieza.x + "px," + pieza.y + "px,0) rotate(" + pieza.giro + "deg)";
+}
+
+function levantarPegatina(pieza) {
+  if (pieza.libre) return;
+  const imagen = pieza.el;
+  if (!pieza.sw || !pieza.sh) {
+    const caja = imagen.getBoundingClientRect();
+    pieza.sx = caja.left;
+    pieza.sy = caja.top;
+    pieza.sw = caja.width;
+    pieza.sh = caja.height;
+  }
+  pieza.w = imagen.offsetWidth || pieza.sw;
+  pieza.h = imagen.offsetHeight || pieza.sh;
+  pieza.x = pieza.sx;
+  pieza.y = pieza.sy;
+  pieza.libre = true;
   imagen.dataset.libre = "1";
   imagen.classList.add("libre");
   imagen.style.position = "fixed";
-  imagen.style.left = caja.left + "px";
-  imagen.style.top = caja.top + "px";
-  imagen.style.width = caja.width + "px";
+  imagen.style.left = "0px";
+  imagen.style.top = "0px";
+  imagen.style.width = pieza.w + "px";
   imagen.style.height = "auto";
   imagen.style.right = "auto";
   imagen.style.bottom = "auto";
   imagen.style.margin = "0";
+  hieloZ += 1;
+  imagen.style.zIndex = String(hieloZ);
   document.body.appendChild(imagen);
+  pintarPieza(pieza);
+}
+
+function asegurarCacheTapas() {
+  if (!cacheTapaSucia) return;
+  tapasHielo.forEach((pieza) => {
+    if (pieza.libre) return;
+    const caja = pieza.el.getBoundingClientRect();
+    pieza.sx = caja.left;
+    pieza.sy = caja.top;
+    pieza.sw = caja.width;
+    pieza.sh = caja.height;
+  });
+  cacheTapaSucia = false;
 }
 
 function empezarHielo(evento) {
   if (evento.button !== undefined && evento.button !== 0) return;
   evento.preventDefault();
   evento.stopPropagation();
-  const imagen = evento.currentTarget;
-  levantarPegatina(imagen);
-  hieloZ += 1;
-  imagen.style.zIndex = String(hieloZ);
-  imagen.classList.add("agarrada");
-  imagen.setPointerCapture(evento.pointerId);
-  const caja = imagen.getBoundingClientRect();
+  const pieza = evento.currentTarget._hielo;
+  if (!pieza) return;
+  levantarPegatina(pieza);
+  pieza.el.classList.add("agarrada");
+  pieza.el.setPointerCapture(evento.pointerId);
+  deslizHielo.delete(pieza);
+  pieza.vx = 0;
+  pieza.vy = 0;
   arrastreHielo = {
-    imagen,
+    pieza,
     id: evento.pointerId,
-    ox: evento.clientX - caja.left,
-    oy: evento.clientY - caja.top,
-    x: caja.left,
-    y: caja.top,
+    ox: evento.clientX - pieza.x,
+    oy: evento.clientY - pieza.y,
+    x: pieza.x,
+    y: pieza.y,
     vx: 0,
     vy: 0,
     t: performance.now()
@@ -468,56 +595,143 @@ function empezarHielo(evento) {
 }
 
 function moverHielo(evento) {
-  if (!arrastreHielo || evento.pointerId !== arrastreHielo.id) return;
-  const ahora = performance.now();
-  const dt = Math.max(8, ahora - arrastreHielo.t);
-  const nx = evento.clientX - arrastreHielo.ox;
-  const ny = evento.clientY - arrastreHielo.oy;
-  arrastreHielo.vx = (nx - arrastreHielo.x) / dt;
-  arrastreHielo.vy = (ny - arrastreHielo.y) / dt;
-  arrastreHielo.x = nx;
-  arrastreHielo.y = ny;
-  arrastreHielo.t = ahora;
-  arrastreHielo.imagen.style.left = nx + "px";
-  arrastreHielo.imagen.style.top = ny + "px";
+  punteroPendiente = {
+    x: evento.clientX,
+    y: evento.clientY,
+    id: evento.pointerId,
+    tipo: evento.pointerType,
+    botones: evento.buttons
+  };
+  if (!framePuntero) {
+    framePuntero = true;
+    requestAnimationFrame(aplicarPuntero);
+  }
+}
+
+function aplicarPuntero() {
+  framePuntero = false;
+  const evento = punteroPendiente;
+  if (!evento) return;
+  if (arrastreHielo && evento.id === arrastreHielo.id) {
+    const ahora = performance.now();
+    const dt = Math.max(8, ahora - arrastreHielo.t);
+    const nx = evento.x - arrastreHielo.ox;
+    const ny = evento.y - arrastreHielo.oy;
+    arrastreHielo.vx = (nx - arrastreHielo.x) / dt;
+    arrastreHielo.vy = (ny - arrastreHielo.y) / dt;
+    arrastreHielo.x = nx;
+    arrastreHielo.y = ny;
+    arrastreHielo.t = ahora;
+    arrastreHielo.pieza.x = nx;
+    arrastreHielo.pieza.y = ny;
+    pintarPieza(arrastreHielo.pieza);
+    if (evento.tipo === "touch") limpiarConPuntero(evento.x, evento.y);
+    return;
+  }
+  if (arrastreHielo) return;
+  if (evento.tipo === "mouse" && evento.botones) return;
+  limpiarConPuntero(evento.x, evento.y);
+}
+
+function limpiarConPuntero(x, y) {
+  if (indice !== 0 || !visor.hidden) {
+    ultimoPuntero = { x, y, listo: true };
+    return;
+  }
+  let dx = 0;
+  let dy = 0;
+  if (ultimoPuntero.listo) {
+    dx = x - ultimoPuntero.x;
+    dy = y - ultimoPuntero.y;
+  }
+  ultimoPuntero = { x, y, listo: true };
+  if (Math.hypot(dx, dy) < 1.2) return;
+
+  asegurarCacheTapas();
+  const radio = window.innerWidth <= 768 ? 96 : 148;
+  const pendientes = [];
+  tapasHielo.forEach((pieza) => {
+    if (arrastreHielo && arrastreHielo.pieza === pieza) return;
+    const sx = pieza.libre ? pieza.x : pieza.sx;
+    const sy = pieza.libre ? pieza.y : pieza.sy;
+    const sw = pieza.libre ? pieza.w : pieza.sw;
+    const sh = pieza.libre ? pieza.h : pieza.sh;
+    const cx = sx + sw / 2;
+    const cy = sy + sh / 2;
+    const dist = Math.hypot(x - cx, y - cy);
+    const alcance = radio + Math.max(sw, sh) * 0.28;
+    if (dist > alcance) return;
+    pendientes.push({ pieza, cx, cy, dist, alcance });
+  });
+  pendientes.forEach((item) => {
+    const pieza = item.pieza;
+    levantarPegatina(pieza);
+    const fuera = item.cx <= x ? -1 : 1;
+    const fuerza = Math.max(0.45, 1 - item.dist / item.alcance);
+    pieza.vx = pieza.vx * 0.28 + fuera * (30 + fuerza * 26);
+    pieza.vy = pieza.vy * 0.28 + (item.cy < y ? -1 : 1) * fuerza * 1.6;
+    deslizHielo.add(pieza);
+  });
+  if (pendientes.length && !animandoDesliz) {
+    animandoDesliz = true;
+    requestAnimationFrame(pasoDeslizHielo);
+  }
+}
+
+function empujarHielo(pieza, vx, vy) {
+  pieza.vx = vx;
+  pieza.vy = vy;
+  deslizHielo.add(pieza);
+  if (!animandoDesliz) {
+    animandoDesliz = true;
+    requestAnimationFrame(pasoDeslizHielo);
+  }
+}
+
+function pasoDeslizHielo() {
+  const rozamiento = 0.952;
+  const anchoVista = window.innerWidth;
+  const altoVista = window.innerHeight;
+  deslizHielo.forEach((pieza) => {
+    if (arrastreHielo && arrastreHielo.pieza === pieza) {
+      deslizHielo.delete(pieza);
+      return;
+    }
+    if (Math.abs(pieza.vx) < 0.05 && Math.abs(pieza.vy) < 0.05) {
+      deslizHielo.delete(pieza);
+      pieza.el.style.willChange = "auto";
+      return;
+    }
+    let x = pieza.x + pieza.vx;
+    let y = pieza.y + pieza.vy;
+    const maxX = Math.max(0, anchoVista - pieza.w);
+    const maxY = Math.max(0, altoVista - pieza.h);
+    if (x < 0) { x = 0; pieza.vx *= -0.28; }
+    if (y < 0) { y = 0; pieza.vy *= -0.28; }
+    if (x > maxX) { x = maxX; pieza.vx *= -0.28; }
+    if (y > maxY) { y = maxY; pieza.vy *= -0.28; }
+    pieza.x = x;
+    pieza.y = y;
+    pieza.vx *= rozamiento;
+    pieza.vy *= rozamiento;
+    pintarPieza(pieza);
+  });
+  if (deslizHielo.size) requestAnimationFrame(pasoDeslizHielo);
+  else animandoDesliz = false;
 }
 
 function soltarHielo(evento) {
   if (!arrastreHielo || evento.pointerId !== arrastreHielo.id) return;
-  const pieza = arrastreHielo;
+  const arrastre = arrastreHielo;
   arrastreHielo = null;
-  pieza.imagen.classList.remove("agarrada");
-  deslizarHielo(pieza);
+  arrastre.pieza.el.classList.remove("agarrada");
+  empujarHielo(arrastre.pieza, arrastre.vx * 12, arrastre.vy * 12);
 }
 
-function deslizarHielo(pieza) {
-  let vx = pieza.vx * 12;
-  let vy = pieza.vy * 12;
-  const rozamiento = 0.972;
-  function paso() {
-    if (Math.abs(vx) < 0.04 && Math.abs(vy) < 0.04) return;
-    const ancho = pieza.imagen.offsetWidth;
-    const alto = pieza.imagen.offsetHeight;
-    let x = parseFloat(pieza.imagen.style.left) + vx;
-    let y = parseFloat(pieza.imagen.style.top) + vy;
-    const maxX = Math.max(0, window.innerWidth - ancho);
-    const maxY = Math.max(0, window.innerHeight - alto);
-    if (x < 0) { x = 0; vx *= -0.35; }
-    if (y < 0) { y = 0; vy *= -0.35; }
-    if (x > maxX) { x = maxX; vx *= -0.35; }
-    if (y > maxY) { y = maxY; vy *= -0.35; }
-    pieza.imagen.style.left = x + "px";
-    pieza.imagen.style.top = y + "px";
-    vx *= rozamiento;
-    vy *= rozamiento;
-    requestAnimationFrame(paso);
-  }
-  requestAnimationFrame(paso);
-}
-
-window.addEventListener("pointermove", moverHielo);
+window.addEventListener("pointermove", moverHielo, { passive: true });
 window.addEventListener("pointerup", soltarHielo);
 window.addEventListener("pointercancel", soltarHielo);
+window.addEventListener("resize", () => { cacheTapaSucia = true; });
 
 function mover(paso) {
   if (animando) return;
@@ -557,12 +771,14 @@ function mostrarCarta(nuevoIndice, direccion) {
   siguiente.scrollTop = 0;
 }
 
-function abrirVisor(src, pie) {
+function abrirVisor(src, pie, marco) {
   const animacion = animacionesFoto[animacionActual % animacionesFoto.length];
   animacionActual += 1;
 
   visorFoto.className = "";
   visorPie.className = "";
+  visor.classList.remove("marco-op", "marco-mh");
+  if (marco) visor.classList.add(marco);
   visorFoto.src = src;
   visorFoto.alt = pie;
   visorPie.textContent = pie;

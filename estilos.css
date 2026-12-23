@@ -53,14 +53,17 @@ body {
 .progreso {
   margin: 0 auto;
   width: fit-content;
-  padding: 2px 12px;
+  padding: 5px 16px;
   text-align: center;
   color: #3f382c;
   font-family: "Kalam", "Nunito", sans-serif;
   font-weight: 700;
-  font-size: 1.15rem;
-  background: rgba(246, 239, 223, 0.88);
-  border-radius: 4px;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  background: rgba(255, 250, 240, 0.94);
+  border: 1px solid #d2be96;
+  border-radius: 999px;
+  box-shadow: 0 2px 0 rgba(70, 52, 28, 0.08);
 }
 
 .mazo {
@@ -84,9 +87,12 @@ body {
       transparent 0 27px,
       rgba(120, 96, 58, 0.13) 27px 28px
     );
-  border: 1px solid #b9a57c;
-  border-radius: 4px 10px 6px 8px;
-  box-shadow: var(--sombra);
+  border: 1px solid #c4ae86;
+  border-radius: 10px 16px 12px 14px;
+  box-shadow:
+    0 1px 0 rgba(255, 250, 240, 0.7) inset,
+    10px 16px 0 rgba(70, 52, 28, 0.16),
+    0 22px 36px rgba(50, 36, 18, 0.22);
   overflow: visible;
 }
 
@@ -113,11 +119,16 @@ body {
 }
 
 .etiqueta {
-  margin: 0 0 8px;
+  display: inline-block;
+  margin: 0 auto 10px;
+  padding: 4px 12px;
   font-family: "Kalam", "Nunito", sans-serif;
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   font-weight: 700;
-  color: var(--acento);
+  letter-spacing: 0.03em;
+  color: #fff8ee;
+  background: var(--acento);
+  border-radius: 999px;
 }
 
 h1, h2 {
@@ -147,10 +158,35 @@ h2 {
   line-height: 1.65;
 }
 
+.intro {
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 14px 18px;
+  text-align: left;
+  background: rgba(255, 250, 240, 0.78);
+  border: 1px solid rgba(185, 165, 124, 0.55);
+  border-radius: 12px;
+  box-shadow: 0 8px 18px rgba(70, 52, 28, 0.06);
+}
+
+.intro p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.intro p + p {
+  margin-top: 8px;
+}
+
 .rango {
-  margin: 18px 0 0;
+  display: inline-block;
+  margin: 18px auto 0;
+  padding: 6px 14px;
   font-weight: 700;
   color: var(--acento);
+  background: rgba(181, 58, 42, 0.08);
+  border-radius: 999px;
 }
 
 .tarjeta.cierre {
@@ -177,8 +213,12 @@ h2 {
 
 .tarjeta.cierre .texto {
   margin: 12px 0 0;
+  padding: 10px 14px;
   font-size: 0.98rem;
-  line-height: 1.45;
+  line-height: 1.5;
+  text-align: left;
+  background: rgba(255, 250, 240, 0.72);
+  border-radius: 10px;
 }
 
 .pegatinas {
@@ -203,10 +243,8 @@ h2 {
   user-select: none;
   transform: rotate(var(--giro, 0deg));
   filter:
-    drop-shadow(0 0 0.8px #fff)
-    drop-shadow(0 0 1.6px #fff)
-    drop-shadow(0 0 2.4px #fff)
-    drop-shadow(1px 2px 3px rgba(50, 36, 18, 0.3));
+    drop-shadow(0 0 1.4px #fff)
+    drop-shadow(1px 2px 2px rgba(50, 36, 18, 0.28));
 }
 
 .pegatina.grande { width: 90px; }
@@ -230,17 +268,21 @@ h2 {
 
 .pegatina.libre {
   position: fixed;
+  left: 0;
+  top: 0;
   z-index: 12;
+  will-change: transform;
+  filter: drop-shadow(1px 2px 2px rgba(50, 36, 18, 0.22));
 }
 
 .tapa-portada .pegatina {
-  width: 32%;
-  max-width: 250px;
+  width: 70px;
+  max-width: none;
 }
 
 .tapa-portada .pegatina.ancha {
-  width: 38%;
-  max-width: 290px;
+  width: 94px;
+  max-width: none;
 }
 
 .washi {
@@ -305,39 +347,64 @@ h2 {
 }
 
 .tarjeta-texto {
-  padding: 14px 18px 4px;
+  padding: 16px 22px 8px 46px;
   flex: 0 0 auto;
 }
 
-.tarjeta:not(.portada):not(.cierre):not(.sin-fotos) h2 {
-  font-size: clamp(1.25rem, 3vw, 1.7rem);
+.mes-cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(181, 58, 42, 0.22);
 }
 
-.tarjeta:not(.portada):not(.cierre):not(.sin-fotos) .texto {
-  font-size: 0.88rem;
-  line-height: 1.35;
+.tarjeta:not(.portada):not(.cierre):not(.sin-fotos) h2 {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
 }
 
 .periodo {
   margin: 0;
-  color: var(--acento);
+  padding: 3px 10px;
+  color: #fff8ee;
+  background: var(--acento);
+  border-radius: 999px;
   font-family: "Kalam", "Nunito", sans-serif;
-  font-size: 1rem;
+  font-size: 0.82rem;
   font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .tarjeta-texto h2 {
-  margin: 6px 0 10px;
+  margin: 0;
 }
 
-.tarjeta-texto .texto {
+.mes-nota {
+  margin-top: 10px;
+  padding: 10px 14px 11px;
+  background: rgba(255, 250, 240, 0.8);
+  border: 1px solid rgba(185, 165, 124, 0.45);
+  border-left: 4px solid var(--acento);
+  border-radius: 0 12px 12px 0;
+}
+
+.mes-nota p {
   margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.42;
+  color: #3a342c;
+}
+
+.mes-nota p + p {
+  margin-top: 6px;
 }
 
 .fotos {
   display: grid;
-  gap: 8px;
-  padding: 8px 18px 16px;
+  gap: 12px;
+  padding: 10px 20px 16px;
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
@@ -389,25 +456,19 @@ h2 {
   border: 7px solid #fffdf8;
   border-bottom-width: 18px;
   border-radius: 2px;
-  overflow: hidden;
+  overflow: visible;
   cursor: pointer;
   box-shadow: 1px 2px 0 rgba(70, 52, 28, 0.18);
 }
 
-.foto::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 46px;
-  height: 12px;
-  background: var(--cinta);
-  opacity: 0.88;
-  transform: translate(-50%, -2px) rotate(-3deg);
-  z-index: 1;
+.foto-marco {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 72px;
+  overflow: hidden;
 }
 
-.foto img {
+.foto-img {
   display: block;
   width: 100%;
   height: 100%;
@@ -424,9 +485,8 @@ h2 {
   height: 100%;
 }
 
-.fotos.una .foto img,
-.fotos.collage .foto img {
-  flex: 1 1 auto;
+.fotos.una .foto-img,
+.fotos.collage .foto-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -441,6 +501,74 @@ h2 {
   flex: 0 0 auto;
 }
 
+.foto.marco-op {
+  background:
+    linear-gradient(180deg, #f0ddb0 0%, #e2c48a 100%);
+  border: 8px solid #6d3f1c;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 3px #c9a15b,
+    2px 3px 0 rgba(70, 52, 28, 0.28);
+  padding: 3px 3px 2px;
+}
+
+.foto.marco-op .foto-marco {
+  border: 2px solid #8a5424;
+  background: #f6e7c4;
+}
+
+.foto.marco-op .foto-img {
+  background: #f3e2bc;
+}
+
+.foto.marco-op figcaption {
+  color: #4a2c14;
+  padding: 4px 4px 2px;
+}
+
+.foto.marco-mh {
+  background: #140e14;
+  border: 8px solid #ff4fa3;
+  border-radius: 10px 4px 12px 4px;
+  box-shadow:
+    inset 0 0 0 3px #1a1018,
+    0 0 0 2px #111,
+    2px 3px 0 rgba(20, 8, 16, 0.4);
+  padding: 3px 3px 2px;
+}
+
+.foto.marco-mh .foto-marco {
+  border: 2px solid #ff8ec4;
+  background: #22141e;
+}
+
+.foto.marco-mh .foto-img {
+  background: #2a1824;
+}
+
+.foto.marco-mh figcaption {
+  color: #ffd6ea;
+  padding: 4px 4px 2px;
+}
+
+.adorno {
+  position: absolute;
+  width: 26px;
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+
+.adorno.sup-izq { top: -8px; left: -8px; transform: rotate(-12deg); }
+.adorno.sup-der { top: -8px; right: -8px; transform: rotate(14deg); }
+.adorno.inf-izq { bottom: -6px; left: -8px; transform: rotate(10deg); }
+.adorno.inf-der { bottom: -6px; right: -8px; transform: rotate(-10deg); }
+
+.foto.marco-mh .adorno {
+  width: 24px;
+}
+
 .controles {
   position: relative;
   z-index: 6;
@@ -451,22 +579,27 @@ h2 {
 
 .boton {
   border: 1px solid #8d2c20;
-  background: var(--acento);
+  background: linear-gradient(180deg, #c44736 0%, var(--acento) 100%);
   color: #fff8ee;
-  border-radius: 3px 8px 4px 7px;
-  padding: 10px 20px;
+  border-radius: 999px;
+  padding: 10px 22px;
   min-width: 148px;
   font-family: "Kalam", "Nunito", sans-serif;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 2px 3px 0 rgba(70, 52, 28, 0.18);
+  box-shadow: 0 3px 0 rgba(90, 28, 20, 0.28);
 }
 
 .boton.secundario {
-  background: #fff8ea;
+  background: #fffaf1;
   color: var(--tinta);
-  border: 1px solid #b9a57c;
+  border: 1px solid #c4ae86;
+  box-shadow: 0 3px 0 rgba(70, 52, 28, 0.12);
+}
+
+.boton:hover:not(:disabled) {
+  transform: translateY(-1px);
 }
 
 .boton:disabled {
@@ -540,6 +673,19 @@ h2 {
   border: 8px solid #fffdf8;
   border-radius: 2px;
   object-fit: contain;
+}
+
+.visor.marco-op img {
+  border: 12px solid #6d3f1c;
+  box-shadow: inset 0 0 0 3px #c9a15b, 0 0 0 3px #e2c48a;
+  background: #f3e2bc;
+}
+
+.visor.marco-mh img {
+  border: 12px solid #ff4fa3;
+  border-radius: 14px 6px 16px 6px;
+  box-shadow: 0 0 0 3px #111, 0 0 0 6px #ff8ec4;
+  background: #22141e;
 }
 
 .visor p {
@@ -687,13 +833,37 @@ h2 {
   .fotos.collage-3,
   .fotos.collage-4,
   .fotos.collage-5,
-  .fotos.collage-6 {
+  .fotos.collage-6,
+  .fotos.collage-7,
+  .fotos.collage-8 {
     grid-template-columns: 1fr 1fr;
   }
 
-  .fotos.collage-7,
-  .fotos.collage-8 {
-    grid-template-columns: repeat(3, 1fr);
+  .tarjeta.mes {
+    overflow-y: auto;
+  }
+
+  .fotos {
+    overflow: visible;
+    flex: 0 0 auto;
+  }
+
+  .foto {
+    min-height: 0;
+  }
+
+  .foto-marco {
+    min-height: 118px;
+  }
+
+  .fotos.collage .foto:nth-child(odd),
+  .fotos.collage .foto:nth-child(even) {
+    transform: none;
+  }
+
+  .foto figcaption {
+    font-size: 0.74rem;
+    line-height: 1.18;
   }
 
   .tarjeta.portada,
@@ -736,9 +906,18 @@ h2 {
       );
   }
 
-  .foto figcaption {
-    font-size: 0.86rem;
-    line-height: 1.22;
+  .adorno {
+    width: 20px;
+  }
+
+  .foto.marco-mh .adorno {
+    width: 18px;
+  }
+
+  .foto.marco-op,
+  .foto.marco-mh {
+    border-width: 6px;
+    padding: 2px;
   }
 
   .pegatina,
@@ -756,10 +935,15 @@ h2 {
     display: none;
   }
 
-  .tapa-portada .pegatina,
+  .tapa-portada .pegatina {
+    display: block;
+    width: 54px;
+    max-width: none;
+  }
+
   .tapa-portada .pegatina.ancha {
     display: block;
-    width: 58%;
+    width: 70px;
     max-width: none;
   }
 
@@ -789,6 +973,20 @@ h2 {
   .pegatina.cine-der-alto { top: 36%; right: -8px; }
 
   .tarjeta:not(.portada):not(.cierre) .tarjeta-texto {
+    padding: 12px 14px 6px 28px;
     padding-right: 46px;
+  }
+
+  .mes-nota {
+    padding: 8px 10px 9px;
+  }
+
+  .mes-nota p {
+    font-size: 0.84rem;
+    line-height: 1.36;
+  }
+
+  .intro {
+    padding: 12px 12px;
   }
 }
